@@ -1,0 +1,10 @@
+{
+  "classes": [
+    "cpu",
+    "gpu",
+    "ddr",
+    "batt"
+  ],
+  "mode": "direct",
+  "note": "温控档案"
+}

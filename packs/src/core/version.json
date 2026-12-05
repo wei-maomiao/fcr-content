@@ -1,0 +1,12 @@
+{
+  "name": "fcr-core",
+  "version": "1.0.0",
+  "min_module": 50500,
+  "features": [
+    "gyro",
+    "touch",
+    "thermal",
+    "freq",
+    "thread"
+  ]
+}

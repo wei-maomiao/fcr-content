@@ -1,0 +1,9 @@
+{
+  "drivers": [
+    "coloros",
+    "hyperos",
+    "lingxi"
+  ],
+  "reg_default": "182",
+  "note": "面板档案"
+}

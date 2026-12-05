@@ -21,6 +21,78 @@
       "pack": "profiles/universal-base/pack.json",
       "sha256": "29297ab5e182117ea43aca31aeb45cf4d102c31f78b09ed5e654ed0b5466bf74",
       "size": 163
+    },
+    {
+      "id": "core",
+      "name": "核心文件",
+      "desc": "运行所需的核心文件，其它能力包依赖它",
+      "pro": false,
+      "feature": "core",
+      "version": "1.0.0",
+      "pack": "packs/core.zip",
+      "sha256": "84514450d3ffdb1cde3c629b18f966faaa761a839f209eba616e3eaf789c3271",
+      "size": 232,
+      "min_module": 50500
+    },
+    {
+      "id": "gyro",
+      "name": "陀螺仪采样",
+      "desc": "采样器参数与 FIFO/批处理配置",
+      "pro": false,
+      "feature": "gyro",
+      "version": "1.0.0",
+      "pack": "packs/gyro.zip",
+      "sha256": "69a90ffc2e65e18440bc17ada7c96bb0f3cbe9065418f498154a183ff8e4b7b9",
+      "size": 203,
+      "min_module": 50500
+    },
+    {
+      "id": "touch",
+      "name": "触控档案",
+      "desc": "面板驱动、寄存器与档位档案",
+      "pro": false,
+      "feature": "touch",
+      "version": "1.0.0",
+      "pack": "packs/touch.zip",
+      "sha256": "1bb9ffc560a9ae3a41bbac04cecda1a7fe0574d762490258701cf3d128fd2021",
+      "size": 211,
+      "min_module": 50500
+    },
+    {
+      "id": "thermal",
+      "name": "温控档案",
+      "desc": "温控节点、类别与写回策略",
+      "pro": false,
+      "feature": "thermal",
+      "version": "1.0.0",
+      "pack": "packs/thermal.zip",
+      "sha256": "83f0569810316f082a8ceb00ef7e9f487c442acccf24b723f7f9c2dd974c3eb6",
+      "size": 204,
+      "min_module": 50500
+    },
+    {
+      "id": "freq",
+      "name": "限频表",
+      "desc": "CPU 集群与 GPU 上限",
+      "pro": false,
+      "feature": "freq",
+      "version": "1.0.0",
+      "pack": "packs/freq.zip",
+      "sha256": "eedbe72bc68e178f072663dadb33efa9e4397719b26e02d044218d8323b3b206",
+      "size": 203,
+      "min_module": 50500
+    },
+    {
+      "id": "thread",
+      "name": "线程规则",
+      "desc": "默认 threads.conf 规则包",
+      "pro": false,
+      "feature": "thread",
+      "version": "1.0.0",
+      "pack": "packs/thread.zip",
+      "sha256": "8bd1dd4a03786a0dd74803b7fb03aef77afae794e8ccdd74d3c716b383bc74ce",
+      "size": 4212,
+      "min_module": 50500
     }
   ]
 }
