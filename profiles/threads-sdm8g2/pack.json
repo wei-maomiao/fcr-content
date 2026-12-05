@@ -1,0 +1,12 @@
+{
+  "id": "threads-sdm8g2",
+  "note": "骁龙 8 Gen2 线程规则（示例，按实际机型调整）",
+  "pro": true,
+  "config": {
+    "ENABLE": "1",
+    "RATE_CAP": "120",
+    "CHECK_SECS": "20",
+    "FORCE_RESTART_AFTER": "3"
+  },
+  "threads": "0-2 4-6\n3 7\n"
+}

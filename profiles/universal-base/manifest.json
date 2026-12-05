@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "entries": [
+    {
+      "id": "universal-base",
+      "vendor": "",
+      "model": "",
+      "platform": "",
+      "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/profiles/universal-base/pack.json",
+      "sha256": "29297ab5e182117ea43aca31aeb45cf4d102c31f78b09ed5e654ed0b5466bf74",
+      "size": 163,
+      "updated": "2026-12-06"
+    }
+  ]
+}

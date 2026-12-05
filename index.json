@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "items": [
+    {
+      "id": "threads-sdm8g2",
+      "name": "线程规则包 · 骁龙 8 Gen2",
+      "desc": "按机型绑定 CPU 线程与亲和性，减少小核抢占",
+      "pro": true,
+      "manifest": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/profiles/threads-sdm8g2/manifest.json",
+      "pack": "profiles/threads-sdm8g2/pack.json",
+      "sha256": "6ceebc16cac1bcf92a104d424115c18b03c31cfaf0728966b8af6ef98b502e08",
+      "size": 267
+    },
+    {
+      "id": "universal-base",
+      "name": "通用基础参数",
+      "desc": "采样上限、巡检间隔等通用键，所有机型可用",
+      "pro": false,
+      "manifest": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/profiles/universal-base/manifest.json",
+      "pack": "profiles/universal-base/pack.json",
+      "sha256": "29297ab5e182117ea43aca31aeb45cf4d102c31f78b09ed5e654ed0b5466bf74",
+      "size": 163
+    }
+  ]
+}

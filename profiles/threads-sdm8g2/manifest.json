@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "entries": [
+    {
+      "id": "threads-sdm8g2",
+      "vendor": "",
+      "model": "",
+      "platform": "",
+      "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/profiles/threads-sdm8g2/pack.json",
+      "sha256": "6ceebc16cac1bcf92a104d424115c18b03c31cfaf0728966b8af6ef98b502e08",
+      "size": 267,
+      "updated": "2026-12-06"
+    }
+  ]
+}

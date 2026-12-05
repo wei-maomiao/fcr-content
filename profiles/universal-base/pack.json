@@ -1,0 +1,9 @@
+{
+  "id": "universal-base",
+  "note": "通用基础参数（免费）",
+  "pro": false,
+  "config": {
+    "CHECK_SECS": "30",
+    "FORCE_RESTART_AFTER": "5"
+  }
+}
