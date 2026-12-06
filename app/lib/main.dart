@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:ui';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as h;
@@ -308,10 +308,29 @@ class _HomePage extends StatelessWidget {
   ]);
 }
 
-class _Solar extends StatelessWidget {
+class _Solar extends StatefulWidget {
   const _Solar({required this.state});
   final _AppShellState state;
   static const _roles = ['gyro','touch','thread','freq','packs','device','about','update'];
+  @override
+  State<_Solar> createState() => _SolarState();
+}
+
+class _SolarState extends State<_Solar> {
+  final Map<String, ui.Image> _img = {};
+  static const _keys = ['sun','mercury','venus','earth','mars','jupiter','saturn','uranus','neptune'];
+
+  @override
+  void initState() {
+    super.initState();
+    for (final k in _keys) {
+      rootBundle.load('assets/planets/$k.webp').then((d) async {
+        final codec = await ui.instantiateImageCodec(d.buffer.asUint8List());
+        final frame = await codec.getNextFrame();
+        if (mounted) setState(() => _img[k] = frame.image);
+      }).catchError((_) {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (ctx, box) {
@@ -321,10 +340,10 @@ class _Solar extends StatelessWidget {
       onTapDown: (d) {
         final i = _hit(d.localPosition, size);
         if (i < 0) return;
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
-          RolePage(state: state, role: _roles[i], planet: _SolarPainter.planets[i])));
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => RolePage(
+          state: widget.state, role: _Solar._roles[i], planet: _SolarPainter.planets[i])));
       },
-      child: CustomPaint(size: Size.infinite, painter: const _SolarPainter()),
+      child: CustomPaint(size: Size.infinite, painter: _SolarPainter(images: _img)),
     );
   });
 
@@ -344,10 +363,13 @@ class _Solar extends StatelessWidget {
 }
 
 class _SolarPainter extends CustomPainter {
-  const _SolarPainter();
+  const _SolarPainter({this.images = const {}});
+  final Map<String, ui.Image> images;
   static const planets = ['水星','金星','地球','火星','木星','土星','天王星','海王星'];
+  static const keys = ['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune'];
   static const colors = [Color(0xFFB9B4AC),Color(0xFFD9B36C),Color(0xFF3E7BD8),Color(0xFFC2593F),
     Color(0xFFD6B58C),Color(0xFFE3D6A8),Color(0xFF8FD3DD),Color(0xFF3A63C8)];
+
   @override
   void paint(Canvas canvas, Size size) {
     final c = Offset(size.width / 2, size.height / 2);
@@ -357,24 +379,43 @@ class _SolarPainter extends CustomPainter {
       final r = sunR + (size.width * 0.42 - sunR) * i / 8;
       canvas.drawOval(Rect.fromCenter(center: c, width: r * 2, height: r * 1.55), rings);
     }
-    final sun = Paint()..shader = RadialGradient(colors: const [Color(0xFFFFF3C4),Color(0xFFFFC24A),Color(0xFFE8621C)])
-      .createShader(Rect.fromCircle(center: c, radius: sunR));
-    canvas.drawCircle(c, sunR, sun);
+    // 太阳光晕
+    final glow = Paint()..shader = RadialGradient(colors: const [Color(0x66FFB545), Color(0x00FFB545)])
+      .createShader(Rect.fromCircle(center: c, radius: sunR * 2.6));
+    canvas.drawCircle(c, sunR * 2.6, glow);
+    _disc(canvas, c, sunR, images['sun'], const Color(0xFFFFC24A));
     for (int i = 0; i < 8; i++) {
       final t = i * 0.78 + 0.5;
       final rx = sunR + (size.width * 0.42 - sunR) * (i + 1) / 8;
       final p = Offset(c.dx + math.cos(t) * rx, c.dy + math.sin(t) * rx * 0.775);
-      final r = 5.0 + i * 1.6;
-      final paint = Paint()..shader = RadialGradient(colors: [colors[i], colors[i].withValues(alpha: 0.55)])
-        .createShader(Rect.fromCircle(center: p, radius: r));
-      canvas.drawCircle(p, r, paint);
+      final r = 6.0 + i * 1.7;
+      _disc(canvas, p, r, images[keys[i]], colors[i]);
       final tp = TextPainter(text: TextSpan(text: planets[i], style: const TextStyle(color: Color(0xCCF2F5FA), fontSize: 9)),
         textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, p + Offset(-tp.width / 2, r + 3));
     }
   }
+
+  void _disc(Canvas canvas, Offset c, double r, ui.Image? img, Color fallback) {
+    final rect = Rect.fromCircle(center: c, radius: r);
+    canvas.save();
+    canvas.clipPath(Path()..addOval(rect));
+    if (img != null) {
+      final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+      canvas.drawImageRect(img, src, rect, Paint()..filterQuality = FilterQuality.medium);
+    } else {
+      canvas.drawCircle(c, r, Paint()..color = fallback);
+    }
+    // 球面明暗
+    canvas.drawCircle(c, r, Paint()..shader = LinearGradient(
+      begin: Alignment.topLeft, end: Alignment.bottomRight,
+      colors: const [Color(0x00FFFFFF), Color(0x00000000), Color(0xCC000000)],
+      stops: const [0.0, 0.55, 1.0]).createShader(rect));
+    canvas.restore();
+  }
+
   @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  bool shouldRepaint(covariant _SolarPainter old) => old.images.length != images.length;
 }
 
 class _SamplePage extends StatelessWidget {
