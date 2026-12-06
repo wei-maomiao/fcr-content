@@ -30,10 +30,10 @@
       "desc": "采样器参数与 FIFO/批处理配置",
       "pro": false,
       "feature": "gyro",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "pack": "packs/gyro.zip",
-      "sha256": "69a90ffc2e65e18440bc17ada7c96bb0f3cbe9065418f498154a183ff8e4b7b9",
-      "size": 203,
+      "sha256": "c7ae0b05cba460ef9ba68d6b80eacf8c0d6b226c15b848ca08b1fd6c029331d7",
+      "size": 288,
       "min_module": 50500
     },
     {
@@ -42,10 +42,10 @@
       "desc": "面板驱动、寄存器与档位档案",
       "pro": true,
       "feature": "touch",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "pack": "packs/touch.zip",
-      "sha256": "1bb9ffc560a9ae3a41bbac04cecda1a7fe0574d762490258701cf3d128fd2021",
-      "size": 211,
+      "sha256": "fff83b59896f3ddd1e27d68adbd9dd14e218b333367291eae8cff700ecde38b4",
+      "size": 532,
       "min_module": 50500
     },
     {
@@ -101,25 +101,5 @@
     "code": 153,
     "version": "3.13.42",
     "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/app/fcr-app-3.13.42.apk"
-  },
-  "packs": [
-    {
-      "id": "touch",
-      "name": "touch",
-      "version": "1.0.1",
-      "min_module": 50400,
-      "size": 532,
-      "sha256": "fff83b59896f3ddd1e27d68adbd9dd14e218b333367291eae8cff700ecde38b4",
-      "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/touch.zip"
-    },
-    {
-      "id": "gyro",
-      "name": "gyro",
-      "version": "1.0.1",
-      "min_module": 50400,
-      "size": 288,
-      "sha256": "c7ae0b05cba460ef9ba68d6b80eacf8c0d6b226c15b848ca08b1fd6c029331d7",
-      "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/gyro.zip"
-    }
-  ]
+  }
 }
