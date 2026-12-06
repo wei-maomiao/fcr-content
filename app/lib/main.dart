@@ -335,6 +335,7 @@ class _Solar extends StatelessWidget {
 }
 
 class _SolarPainter extends CustomPainter {
+  const _SolarPainter();
   static const planets = ['水星','金星','地球','火星','木星','土星','天王星','海王星'];
   static const colors = [Color(0xFFB9B4AC),Color(0xFFD9B36C),Color(0xFF3E7BD8),Color(0xFFC2593F),
     Color(0xFFD6B58C),Color(0xFFE3D6A8),Color(0xFF8FD3DD),Color(0xFF3A63C8)];
