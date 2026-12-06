@@ -180,21 +180,36 @@ class _OrbitPainter extends CustomPainter {
 class PlanetPage extends StatelessWidget {
   const PlanetPage({super.key, required this.planet});
   final Planet planet;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: _bg, body: SafeArea(child: LiquidGlassScope(
-      enabled: true, quality: LiquidGlassQuality.standard,
-      child: ListView(padding: const EdgeInsets.fromLTRB(18, 12, 18, 24), children: [
+    final body = ListView(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+      children: [
         Row(children: [
-          IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.arrow_back_ios_new, size: 18, color: _ink)),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back_ios_new, size: 18, color: _ink),
+          ),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${planet.name} · ${planet.role}', style: const TextStyle(color: _ink, fontSize: 20, fontWeight: FontWeight.w700)),
+            Text('${planet.name} · ${planet.role}',
+                style: const TextStyle(color: _ink, fontSize: 20, fontWeight: FontWeight.w700)),
             Text('按${planet.name}主题的配置页', style: const TextStyle(color: _dim, fontSize: 11)),
           ]),
         ]),
         const SizedBox(height: 14),
         ..._content(planet.role),
-      ])),
+      ],
+    );
+    return Scaffold(
+      backgroundColor: _bg,
+      body: SafeArea(
+        child: LiquidGlassScope(
+          enabled: true,
+          quality: LiquidGlassQuality.standard,
+          child: body,
+        ),
+      ),
     );
   }
 
