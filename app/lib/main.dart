@@ -30,19 +30,20 @@ class FcrApp extends StatelessWidget {
     title: 'Fake cat repair',
     theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: Colors.transparent,
       colorScheme: const ColorScheme.dark(primary: _ink, surface: _bg)),
-    home: const AppShell(),
+    home: const SplashPage(),
   );
 }
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({super.key, this.initialTab = 0, this.initialRole});
+  final int initialTab; final String? initialRole;
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   VideoPlayerController? _video;
-  int _tab = 0;
+  late int _tab = widget.initialTab;
   String rate = '--', events = '--', mod = '--', lic = '--', name = 'Neptune';
   String dev = 'XXXX-XXXX-XXXX';
   bool enabled = true, safe = false, fifo = true, keep = true;
@@ -68,6 +69,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _initVideo();
     _refresh();
+    if (widget.initialRole != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+          RolePage(state: this, role: widget.initialRole!, planet: '星系')));
+      });
+    }
   }
 
   Future<void> _initVideo() async {
@@ -738,4 +745,101 @@ class _RolePageState extends State<RolePage> {
         ];
     }
   }
+}
+
+
+class SplashPage extends StatefulWidget {
+  const SplashPage({super.key});
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..forward();
+  ui.Image? _neptune;
+  final _stars = List.generate(90, (i) {
+    final r = math.Random(i * 7919);
+    return Offset(r.nextDouble(), r.nextDouble() * 0.62);
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    rootBundle.load('assets/planets/neptune.webp').then((d) async {
+      final codec = await ui.instantiateImageCodec(d.buffer.asUint8List());
+      final f = await codec.getNextFrame();
+      if (mounted) setState(() => _neptune = f.image);
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() { _c.dispose(); super.dispose(); }
+
+  void _go(int tab, [String? role]) => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => AppShell(initialTab: tab, initialRole: role)));
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    return Scaffold(
+      backgroundColor: const Color(0xFF03050C),
+      body: Stack(children: [
+        Positioned.fill(child: CustomPaint(painter: _SplashPainter(neptune: _neptune, stars: _stars))),
+        SafeArea(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const SizedBox(height: 34),
+          const Text('FCR', style: TextStyle(color: Color(0xE6F2F5FA), fontSize: 54, fontWeight: FontWeight.w200, letterSpacing: 16)),
+          const SizedBox(height: 6),
+          const Text('Fake cat repair', style: TextStyle(color: Color(0x99F2F5FA), fontSize: 13, letterSpacing: 2)),
+          const Spacer(),
+          Padding(padding: const EdgeInsets.only(left: 46, bottom: 120), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _entry('开始配置', () => _go(0)),
+            const SizedBox(height: 30),
+            _entry('更多内容', () => _go(3)),
+            const SizedBox(height: 30),
+            _entry('关于', () => _go(3, 'about')),
+          ])),
+        ])),
+      ]),
+    );
+  }
+
+  Widget _entry(String label, VoidCallback onTap) => GestureDetector(onTap: onTap, behavior: HitTestBehavior.opaque,
+    child: Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text(label,
+      style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 17, letterSpacing: 1.5,
+        shadows: [Shadow(color: Color(0x99000000), blurRadius: 12)]))));
+}
+
+class _SplashPainter extends CustomPainter {
+  const _SplashPainter({this.neptune, required this.stars});
+  final ui.Image? neptune; final List<Offset> stars;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 星空
+    final sp = Paint()..color = const Color(0x99FFFFFF);
+    for (int i = 0; i < stars.length; i++) {
+      final p = Offset(stars[i].dx * size.width, stars[i].dy * size.height);
+      canvas.drawCircle(p, i % 11 == 0 ? 1.2 : 0.7, sp..color = Color(0x88FFFFFF).withValues(alpha: i % 7 == 0 ? 0.9 : 0.35));
+    }
+    // 海王星弧面（右下）
+    final r = size.width * 0.78;
+    final c = Offset(size.width * 1.02, size.height * 1.18);
+    final rect = Rect.fromCircle(center: c, radius: r);
+    canvas.save();
+    canvas.clipPath(Path()..addOval(rect));
+    if (neptune != null) {
+      canvas.drawImageRect(neptune!, Rect.fromLTWH(0, 0, neptune!.width.toDouble(), neptune!.height.toDouble()),
+        rect.inflate(r * 0.2), Paint()..filterQuality = FilterQuality.medium);
+    } else {
+      canvas.drawCircle(c, r, Paint()..color = const Color(0xFF2B4FD8));
+    }
+    canvas.restore();
+    canvas.drawCircle(c, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = const Color(0x553A6CFF));
+    // 底部渐暗
+    final g = Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+      colors: const [Color(0x0003050C), Color(0x9903050C)]).createShader(Rect.fromLTWH(0, size.height * 0.55, size.width, size.height * 0.45));
+    canvas.drawRect(Rect.fromLTWH(0, size.height * 0.55, size.width, size.height * 0.45), g);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SplashPainter old) => old.neptune != neptune;
 }
