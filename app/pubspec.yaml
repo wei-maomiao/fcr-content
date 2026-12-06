@@ -8,6 +8,7 @@ dependencies:
   flutter:
     sdk: flutter
   video_player: ^2.9.2
+  http: ^1.2.2
   prism_ui:
     path: packages/prism_ui
 dev_dependencies:
