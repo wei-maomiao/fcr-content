@@ -4,9 +4,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart' as h;
 import 'package:video_player/video_player.dart';
-import 'package:prism_ui/prism_ui.dart';
+import 'package:prism_ui/prism_ui.dart' show LiquidGlass, LiquidGlassStyle;
 
 const _bg = Color(0xFF03050C);
 const _ink = Color(0xFFF2F5FA);
@@ -46,6 +46,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   String rate = '--', events = '--', mod = '--', lic = '--', name = 'Neptune';
   String dev = 'XXXX-XXXX-XXXX';
   bool enabled = true, safe = false, fifo = true, keep = true;
+  bool packThread = false, packBase = false;
   final _cap = TextEditingController(text: '0');
   final _chk = TextEditingController(text: '20');
   final _thr = TextEditingController(text: '3');
@@ -88,7 +89,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   Future<String?> _get(String path) async {
     try {
-      final r = await http.get(Uri.parse('$_api$path')).timeout(const Duration(seconds: 3));
+      final r = await h.get(Uri.parse('$_api$path')).timeout(const Duration(seconds: 3));
       return r.body;
     } catch (_) { return null; }
   }
@@ -98,7 +99,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     setState(() => _busy = true);
     String msg = ok;
     try {
-      final r = await http.post(Uri.parse('$_api/action?$q')).timeout(const Duration(seconds: 4));
+      final r = await h.post(Uri.parse('$_api/action?$q')).timeout(const Duration(seconds: 4));
       final body = r.body.trim();
       if (r.statusCode >= 400) msg = body.isEmpty ? '失败（${r.statusCode}）' : body;
     } catch (_) {
