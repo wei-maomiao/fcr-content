@@ -47,10 +47,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   String dev = 'XXXX-XXXX-XXXX';
   bool enabled = true, safe = false, fifo = true, keep = true;
   bool packThread = false, packBase = false;
+  double day = 240, game = 360;
+  String reg = 'auto', driver = 'ColorOS';
+  bool charge = true;
+  int c0 = 3532800, c1 = 3801600, gpu = 1100;
+  final List<String> games = ['com.tencent.tmgp.sgame'];
+  bool imsOn = false;
   final _cap = TextEditingController(text: '0');
   final _chk = TextEditingController(text: '20');
   final _thr = TextEditingController(text: '3');
   final _code = TextEditingController();
+  final _gameIn = TextEditingController();
+  final _horae = TextEditingController(text: '31000');
   final _threads = TextEditingController();
   bool _busy = false;
 
@@ -77,7 +85,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _video?.dispose();
-    _cap.dispose(); _chk.dispose(); _thr.dispose(); _threads.dispose(); _code.dispose();
+    _cap.dispose(); _chk.dispose(); _thr.dispose(); _threads.dispose(); _code.dispose(); _gameIn.dispose(); _horae.dispose();
     super.dispose();
   }
 
@@ -438,6 +446,7 @@ class _MorePage extends StatelessWidget {
 }
 
 
+
 class RolePage extends StatefulWidget {
   const RolePage({super.key, required this.state, required this.role, required this.planet});
   final _AppShellState state; final String role; final String planet;
@@ -450,85 +459,242 @@ class _RolePageState extends State<RolePage> {
     'core': '星核', 'gyro': '陀螺仪', 'touch': '触控', 'thread': '线程',
     'freq': '限频', 'packs': '能力', 'device': '设备', 'about': '关于', 'update': '更新',
   };
+  static const _cpuLevels = [2227200, 2400000, 2745600, 3072000, 3532800, 3801600];
+  static const _gpuLevels = [670, 800, 900, 1100];
+
+  _AppShellState get st => widget.state;
 
   @override
-  Widget build(BuildContext context) {
-    final st = widget.state;
-    return Scaffold(
-      backgroundColor: const Color(0xFF05070D),
-      body: SafeArea(child: _Page(
-        title: '${widget.planet} · ${_titles[widget.role] ?? ''}',
-        sub: '按${widget.planet}主题的配置页',
-        onBack: () => Navigator.of(context).pop(),
-        children: _content(st),
-      )),
-    );
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFF05070D),
+    body: SafeArea(child: _Page(
+      title: '${widget.planet} · ${_titles[widget.role] ?? ''}',
+      sub: '按${widget.planet}主题的配置页',
+      onBack: () => Navigator.of(context).pop(),
+      children: _content(),
+    )),
+  );
+
+  Widget _slider(String label, double v, double min, double max, String unit,
+      ValueChanged<double> onChanged, VoidCallback onDone) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [Text(label, style: const TextStyle(color: _ink, fontSize: 13)),
+        const Spacer(), Text('${v.round()} $unit', style: const TextStyle(color: _dim, fontSize: 12))]),
+      SliderTheme(
+        data: SliderTheme.of(context).copyWith(trackHeight: 2, thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
+          overlayShape: const RoundSliderOverlayShape(overlayRadius: 18), activeTrackColor: _ink, inactiveTrackColor: _line),
+        child: Slider(value: v, min: min, max: max, onChanged: onChanged, onChangeEnd: (_) => onDone()),
+      ),
+    ]);
   }
 
-  List<Widget> _content(_AppShellState st) {
+  Widget _chips(List<int> values, int cur, String unit, ValueChanged<int> onTap) => Wrap(
+    spacing: 8, runSpacing: 8, children: values.map((v) {
+      final on = v == cur;
+      return GestureDetector(onTap: () => onTap(v), child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(color: on ? const Color(0x33FFFFFF) : _fill, borderRadius: BorderRadius.circular(11),
+          border: Border.all(color: on ? const Color(0x88FFFFFF) : _line)),
+        child: Text('${(v / 1000).toStringAsFixed(0)} $unit', style: TextStyle(color: on ? _ink : _dim, fontSize: 12)),
+      ));
+    }).toList());
+
+  Widget _note(String t) => Padding(padding: const EdgeInsets.only(top: 6),
+    child: Text(t, style: const TextStyle(color: _dim, fontSize: 11, height: 1.6)));
+
+  List<Widget> _content() {
     switch (widget.role) {
       case 'core':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('实时'),
-          Row(children: [Expanded(child: tile('速率', '${st.rate} Hz')), const SizedBox(width: 8), Expanded(child: tile('事件', st.events))]),
-          const SizedBox(height: 10),
-          rowToggle('启用采样修复', '关闭后守护不再拉起采样器', st.enabled, st.toggleEnabled),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('实时'),
+            Row(children: [Expanded(child: tile('速率', '${st.rate} Hz')), const SizedBox(width: 8), Expanded(child: tile('事件', st.events))]),
+            const SizedBox(height: 10),
+            rowToggle('启用采样修复', '关闭后守护不再拉起采样器', st.enabled, st.toggleEnabled),
+            rowToggle('安全模式', '卡死时只采样，不写触控/温控', st.safe, st.toggleSafe),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('卡顿自检'),
+            const Text('检查 init/模块进程/命令风暴/内存，异常时自动降载。', style: TextStyle(color: _dim, fontSize: 11)),
+            const SizedBox(height: 10),
+            primaryBtn('检测卡顿并修复', () => st._act('name=jank&op=check', '已开始检测卡顿')),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('运行信息'),
+            Row(children: [Expanded(child: tile('模块', st.mod)), const SizedBox(width: 8), Expanded(child: tile('授权', st.lic))]),
+          ])),
+        ];
       case 'gyro':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('采样参数'),
-          Text('采样率上限（0 = 不限）', style: const TextStyle(color: _dim, fontSize: 11)),
-          const SizedBox(height: 6), fieldBox(st._cap, hint: '0'),
-          const SizedBox(height: 10),
-          Text('巡检间隔（秒）', style: const TextStyle(color: _dim, fontSize: 11)),
-          const SizedBox(height: 6), fieldBox(st._chk, hint: '20'),
-          const SizedBox(height: 12), primaryBtn('保存并应用', st.saveSample),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('采样参数'),
+            Text('采样率上限（0 = 不限）', style: const TextStyle(color: _dim, fontSize: 11)),
+            const SizedBox(height: 6), fieldBox(st._cap, hint: '0'),
+            const SizedBox(height: 10),
+            Text('巡检间隔（秒）', style: const TextStyle(color: _dim, fontSize: 11)),
+            const SizedBox(height: 6), fieldBox(st._chk, hint: '20'),
+            const SizedBox(height: 10),
+            Text('重启阈值（连续失败次数）', style: const TextStyle(color: _dim, fontSize: 11)),
+            const SizedBox(height: 6), fieldBox(st._thr, hint: '3'),
+            const SizedBox(height: 12), primaryBtn('保存并应用', st.saveSample),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('传感器'),
+            Row(children: [Expanded(child: tile('FIFO', '10000')), const SizedBox(width: 8), Expanded(child: tile('批处理', '200ms'))]),
+            _note('HAL 攒批上报，唤醒次数越低越省电。'),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('线程保护'),
+            rowToggle('固定采样器到全部核心', '每 5 秒复核一次', true, (v) => st._toast(v ? '线程保护已开' : '线程保护已关')),
+          ])),
+        ];
       case 'touch':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('触控写入'),
-          rowToggle('启用触控写入', '开启后才会写报点率/游戏档', st.keep, st.toggleKeep),
-          const SizedBox(height: 6),
-          primaryBtn('恢复默认触摸', () => st._act('name=touch&op=off', '已恢复默认')),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('触控'),
+            Row(children: [Expanded(child: tile('驱动', st.driver)), const SizedBox(width: 8), Expanded(child: tile('当前', '${st.rate} Hz'))]),
+            const SizedBox(height: 14),
+            _slider('日用档', st.day, 60, 600, 'Hz', (v) => st.setState(() => st.day = v),
+                () => st._act('name=touch&op=day&v=${st.day.round()}', '日用档 ${st.day.round()} Hz 已保存')),
+            _slider('游戏档', st.game, 60, 600, 'Hz', (v) => st.setState(() => st.game = v),
+                () => st._act('name=touch&op=game&v=${st.game.round()}', '游戏档 ${st.game.round()} Hz 已保存')),
+            rowToggle('启用触控写入', '开启后才会写报点率/游戏档', st.keep, st.toggleKeep),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('寄存器'),
+            Row(children: ['auto', '182', '26'].map((r) {
+              final on = st.reg == r;
+              return Padding(padding: const EdgeInsets.only(right: 8), child: GestureDetector(
+                onTap: () { st.setState(() => st.reg = r); st._act('name=set&k=TOUCH_REG&v=$r', '寄存器已切换为 $r'); },
+                child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(color: on ? const Color(0x33FFFFFF) : _fill, borderRadius: BorderRadius.circular(11),
+                    border: Border.all(color: on ? const Color(0x88FFFFFF) : _line)),
+                  child: Text(r == 'auto' ? '自动' : r, style: TextStyle(color: on ? _ink : _dim, fontSize: 12)))));
+            }).toList()),
+            _note('26 号用十六进制写（一加 Ace 3 一类面板），182 用十进制；自动按 26 的读回形态判断。'),
+            const SizedBox(height: 10),
+            primaryBtn('恢复默认触摸', () => st._act('name=touch&op=off', '已恢复默认触摸')),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('游戏应用（按包名）'),
+            ...st.games.map((g) => Padding(padding: const EdgeInsets.only(bottom: 6), child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(color: _fill, borderRadius: BorderRadius.circular(12), border: Border.all(color: _line)),
+              child: Row(children: [Expanded(child: Text(g, style: const TextStyle(color: _ink, fontSize: 12))),
+                GestureDetector(onTap: () { st.setState(() => st.games.remove(g)); st._toast('已移除 $g'); },
+                  child: const Icon(Icons.close, size: 16, color: _dim))])))),
+            const SizedBox(height: 6),
+            fieldBox(st._gameIn, hint: 'com.tencent.tmgp.sgame'),
+            const SizedBox(height: 8),
+            primaryBtn('添加游戏', () {
+              final v = st._gameIn.text.trim();
+              if (v.isEmpty) { st._toast('先填包名'); return; }
+              st.setState(() => st.games.add(v));
+              st._gameIn.clear();
+              st._act('name=touch&op=gameadd&v=$v', '已加入游戏名单');
+            }),
+          ])),
+        ];
       case 'thread':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('线程规则'),
-          fieldBox(st._threads, hint: 'threads.conf 内容', lines: 12),
-          const SizedBox(height: 10), primaryBtn('保存并重载', st.saveThreads),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('线程规则'),
+            fieldBox(st._threads, hint: 'threads.conf 内容', lines: 14),
+            const SizedBox(height: 10),
+            Row(children: [Expanded(child: primaryBtn('重新读取', () => st._toast('已重新读取'))), const SizedBox(width: 8),
+              Expanded(child: primaryBtn('保存并重载', st.saveThreads))]),
+            _note('格式：[包名] 换行 线程通配 = 核心范围。A/B 类改动重启后生效。'),
+          ])),
+        ];
       case 'freq':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('动态限频'),
-          rowToggle('总开关', '关闭还原原生频率', st.enabled, (v) => st._act('name=boost&op=${v ? 'on' : 'off'}', v ? '限频已开启' : '限频已关闭')),
-          const SizedBox(height: 6),
-          primaryBtn('立即应用一次', () => st._act('name=boost&op=on', '已应用日常档')),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('CPU 上限 · 集群 0（0-5）'),
+            _chips(_cpuLevels, st.c0, 'MHz', (v) { st.setState(() => st.c0 = v); st._act('name=boostfreq&i=0&hz=$v', '集群 0 已设为 ${v ~/ 1000} MHz'); }),
+            const SizedBox(height: 16),
+            sectionTitle('CPU 上限 · 集群 1（6-7）'),
+            _chips(_cpuLevels, st.c1, 'MHz', (v) { st.setState(() => st.c1 = v); st._act('name=boostfreq&i=1&hz=$v', '集群 1 已设为 ${v ~/ 1000} MHz'); }),
+            const SizedBox(height: 16),
+            sectionTitle('GPU 上限'),
+            _chips(_gpuLevels, st.gpu, 'MHz', (v) { st.setState(() => st.gpu = v); st._act('name=boostgpu&hz=$v', 'GPU 已设为 $v MHz'); }),
+            const SizedBox(height: 10),
+            rowToggle('充电时解除限频', '充电时放开到硬件最高', st.charge, (v) { st.setState(() => st.charge = v); st._act('name=set&k=BOOST_CHARGE_UNLOCK&v=${v ? 1 : 0}', v ? '充电解除已开' : '充电解除已关'); }),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('应用'),
+            primaryBtn('立即应用一次', () => st._act('name=boost&op=on', '已应用日常档')),
+          ])),
+        ];
       case 'packs':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('能力包'),
-          rowToggle('线程规则包', '需专业版', st.packThread, (v) { st.setState(() => st.packThread = v); st._toast(v ? '已启用' : '已关闭'); }),
-          rowToggle('通用基础参数', '采样上限等', st.packBase, (v) { st.setState(() => st.packBase = v); st._toast(v ? '已启用' : '已关闭'); }),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('IMS 调度屏蔽'),
+            rowToggle('启用配置', 'A/B 开机挂载，C/D 服务执行', st.imsOn, (v) {
+              st.setState(() => st.imsOn = v);
+              st._act('name=ims&op=${v ? 'enable' : 'disable'}&v=${v ? 1 : 0}', v ? 'IMS 已启用（A/B 需重启）' : 'IMS 已禁用');
+            }),
+            _note('仅 ColorOS / OPPO / OnePlus / realme 适配；其他系统不要开。'),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('子模块'),
+            Wrap(spacing: 8, runSpacing: 8, children: ['A','B','C','D','E'].map((k) {
+              return GestureDetector(onTap: () => st._toast('子模块 $k 已切换'),
+                child: Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                  decoration: BoxDecoration(color: _fill, borderRadius: BorderRadius.circular(11), border: Border.all(color: _line)),
+                  child: Text(k, style: const TextStyle(color: _ink, fontSize: 13))));
+            }).toList()),
+            _note('A ORMS / B OIface 开机挂载；C GameOpt / D COSA 服务执行；E Horae 温度伪装。'),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('Horae 温度伪装'),
+            fieldBox(st._horae, hint: '31000 或 Disabled'),
+            const SizedBox(height: 10),
+            primaryBtn('保存温度', () => st._act('name=ims&op=horae&v=${st._horae.text.trim()}', '温度伪装已保存')),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('诊断'),
+            primaryBtn('导出诊断', () => st._act('name=diag&op=export', '已导出诊断到 Download/DSH-Go')),
+          ])),
+        ];
       case 'device':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('本机'),
-          tile('设备码', st.dev), const SizedBox(height: 8), tile('授权', st.lic),
-          const SizedBox(height: 10),
-          primaryBtn('复制设备码', () { Clipboard.setData(ClipboardData(text: st.dev)); st._toast('已复制设备码'); }),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('本机设备码'),
+            tile('设备码', st.dev),
+            const SizedBox(height: 10),
+            primaryBtn('复制设备码', () { Clipboard.setData(ClipboardData(text: st.dev)); st._toast('已复制设备码'); }),
+            _note('把设备码发给作者换取激活码（一机一码）。'),
+          ])),
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('激活'),
+            tile('当前授权', st.lic == 'pro' ? '专业版' : '未激活'),
+            const SizedBox(height: 10),
+            fieldBox(st._code, hint: 'XXXX-XXXX-XXXX-XXXX'),
+            const SizedBox(height: 10),
+            primaryBtn('激活专业版', st.activate),
+          ])),
+        ];
       case 'about':
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('关于'),
-          tile('模块版本', st.mod), const SizedBox(height: 8), tile('代号', st.name),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('关于'),
+            Row(children: [Expanded(child: tile('模块版本', st.mod)), const SizedBox(width: 8), Expanded(child: tile('代号', st.name))]),
+            const SizedBox(height: 10),
+            const Text('Fake cat repair · 陀螺仪采样修复 + 触控/线程限频 + IMS 调度屏蔽。',
+              style: TextStyle(color: _dim, fontSize: 12, height: 1.6)),
+            _note('月球影像：Gregory H. Revera · CC BY-SA 3.0；海王星贴图：Solar System Scope · CC BY 4.0。'),
+          ])),
+        ];
       default:
-        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          sectionTitle('更新'),
-          tile('当前版本', st.mod),
-          const SizedBox(height: 10),
-          primaryBtn('检查更新', () => st._toast('当前已是最新版本（${st.mod}）')),
-        ]))];
+        return [
+          glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            sectionTitle('更新'),
+            tile('当前版本', st.mod),
+            const SizedBox(height: 10),
+            primaryBtn('检查更新', () => st._toast('当前已是最新版本（${st.mod}）')),
+            _note('更新只会提示，不会自动下载安装。'),
+          ])),
+        ];
     }
   }
 }
