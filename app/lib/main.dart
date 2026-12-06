@@ -1,401 +1,532 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
-import 'package:prism_ui/liquid_glass.dart';
+import 'package:prism_ui/prism_ui.dart';
 
-void main() => runApp(const FcrApp());
-
-const _bg = Color(0xFF05080F);
-const _ink = Color(0xFFEAF2FF);
-const _dim = Color(0xFF93A4BC);
+const _bg = Color(0xFF03050C);
+const _ink = Color(0xFFF2F5FA);
+const _dim = Color(0x8CF2F5FA);
 const _line = Color(0x22FFFFFF);
+const _fill = Color(0x14FFFFFF);
+const _api = 'http://127.0.0.1:7466';
 
-class Planet {
-  const Planet(this.name, this.role, this.color, this.size);
-  final String name, role;
-  final Color color;
-  final double size;
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.light));
+  runApp(const FcrApp());
 }
-
-const _planets = [
-  Planet('太阳', '星核', Color(0xFFF6A23C), 26),
-  Planet('水星', '陀螺仪', Color(0xFF9AA3AD), 10),
-  Planet('金星', '触控', Color(0xFFE0A35B), 12),
-  Planet('地球', '线程', Color(0xFF3D7BD6), 13),
-  Planet('火星', '限频', Color(0xFFC1553B), 11),
-  Planet('木星', '能力', Color(0xFFC8A57A), 20),
-  Planet('土星', '设备', Color(0xFFD9C08A), 18),
-  Planet('天王星', '关于', Color(0xFF79C7D6), 15),
-  Planet('海王星', '更新', Color(0xFF3B63D8), 15),
-];
 
 class FcrApp extends StatelessWidget {
   const FcrApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(useMaterial3: true, brightness: Brightness.dark, scaffoldBackgroundColor: _bg,
+    title: 'Fake cat repair',
+    theme: ThemeData(brightness: Brightness.dark, scaffoldBackgroundColor: Colors.transparent,
       colorScheme: const ColorScheme.dark(primary: _ink, surface: _bg)),
-    home: const ShellPage(),
+    home: const AppShell(),
   );
 }
 
-class ShellPage extends StatefulWidget {
-  const ShellPage({super.key});
+class AppShell extends StatefulWidget {
+  const AppShell({super.key});
   @override
-  State<ShellPage> createState() => _ShellPageState();
+  State<AppShell> createState() => _AppShellState();
 }
 
-class _ShellPageState extends State<ShellPage> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   VideoPlayerController? _video;
   int _tab = 0;
+  String rate = '--', events = '--', mod = '--', lic = '--', name = 'Neptune';
+  String dev = 'XXXX-XXXX-XXXX';
+  bool enabled = true, safe = false, fifo = true, keep = true;
+  final _cap = TextEditingController(text: '0');
+  final _chk = TextEditingController(text: '20');
+  final _thr = TextEditingController(text: '3');
+  final _code = TextEditingController();
+  final _threads = TextEditingController();
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    _video = VideoPlayerController.asset('assets/sky_space.mp4')
-      ..setLooping(true)..setVolume(0)
-      ..initialize().then((_) { if (mounted) { _video!.play(); setState(() {}); } });
+    WidgetsBinding.instance.addObserver(this);
+    _initVideo();
+    _refresh();
+  }
+
+  Future<void> _initVideo() async {
+    final c = VideoPlayerController.asset('assets/sky_space.mp4');
+    try {
+      await c.initialize();
+      await c.setLooping(true);
+      await c.setVolume(0);
+      await c.play();
+      if (mounted) setState(() => _video = c);
+    } catch (_) {}
   }
 
   @override
-  void dispose() { _video?.dispose(); super.dispose(); }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bg,
-      body: Stack(fit: StackFit.expand, children: [
-        if (_video?.value.isInitialized ?? false)
-          FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge,
-            child: SizedBox(width: _video!.value.size.width, height: _video!.value.size.height,
-              child: VideoPlayer(_video!))),
-        const DecoratedBox(decoration: BoxDecoration(color: Color(0x1A030A12))),
-        SafeArea(child: LiquidGlassScope(enabled: true, quality: LiquidGlassQuality.standard,
-          child: Column(children: [
-            Expanded(child: IndexedStack(index: _tab, children: const [
-              SolarPage(), SamplePage(), ThreadPage(), MorePage(),
-            ])),
-            _navBar(),
-          ]))),
-      ]),
-    );
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _video?.dispose();
+    _cap.dispose(); _chk.dispose(); _thr.dispose(); _threads.dispose(); _code.dispose();
+    super.dispose();
   }
 
-  Widget _navBar() {
-    const items = [('星系', Icons.blur_on), ('采样', Icons.waves), ('线程', Icons.hub_outlined), ('更多', Icons.menu)];
-    return Padding(padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
-      child: Container(height: 60,
-        decoration: BoxDecoration(color: const Color(0x66070C14), borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: _line)),
-        child: Row(children: List.generate(items.length, (i) {
-          final on = i == _tab;
-          return Expanded(child: GestureDetector(behavior: HitTestBehavior.opaque,
-            onTap: () => setState(() => _tab = i),
-            child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Icon(items[i].$2, size: 20, color: on ? _ink : _dim),
-              const SizedBox(height: 2),
-              Text(items[i].$1, style: TextStyle(color: on ? _ink : _dim, fontSize: 10.5)),
-            ]))));
-        })),
-      ));
-  }
-}
-
-class SolarPage extends StatefulWidget {
-  const SolarPage({super.key});
   @override
-  State<SolarPage> createState() => _SolarPageState();
-}
-
-class _SolarPageState extends State<SolarPage> with SingleTickerProviderStateMixin {
-  late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 120))..repeat();
-
-  @override
-  void dispose() { _spin.dispose(); super.dispose(); }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Padding(padding: EdgeInsets.fromLTRB(20, 14, 20, 0),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('我们的星系', style: TextStyle(color: _ink, fontSize: 26, fontWeight: FontWeight.w700)),
-          SizedBox(height: 4),
-          Text('Neptune · 点行星进入配置', style: TextStyle(color: _dim, fontSize: 12)),
-        ])),
-      Expanded(child: LayoutBuilder(builder: (ctx, c) {
-        final w = c.maxWidth, h = c.maxHeight;
-        final cx = w / 2, cy = h * 0.52;
-        final rmax = math.min(w, h) * 0.42;
-        return AnimatedBuilder(animation: _spin, builder: (_, __) {
-          final t = _spin.value * math.pi * 2;
-          return Stack(children: [
-            Positioned.fill(child: CustomPaint(painter: _OrbitPainter(cx, cy, rmax))),
-            // sun
-            _dot(_planets[0], cx, cy, onTap: () => _open(_planets[0])),
-            for (var i = 1; i < _planets.length; i++)
-              _dot(_planets[i],
-                cx + math.cos(t / (1.4 + i * 0.35) + i * 0.8) * (rmax * (i / 9)),
-                cy + math.sin(t / (1.4 + i * 0.35) + i * 0.8) * (rmax * (i / 9)),
-                onTap: () => _open(_planets[i])),
-          ]);
-        });
-      })),
-    ]);
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.paused) _video?.pause();
+    if (s == AppLifecycleState.resumed) _video?.play();
   }
 
-  Widget _dot(Planet p, double x, double y, {required VoidCallback onTap}) {
-    final d = p.size * 2 + 20;
-    return Positioned(left: x - d / 2, top: y - d / 2, child: GestureDetector(onTap: onTap,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Container(width: d, height: d, decoration: BoxDecoration(shape: BoxShape.circle,
-          gradient: RadialGradient(colors: [p.color, Color.lerp(p.color, Colors.black, 0.45)!],
-            center: const Alignment(-0.35, -0.35), radius: 0.9),
-          boxShadow: [BoxShadow(color: p.color.withValues(alpha: 0.35), blurRadius: 14)])),
-        const SizedBox(height: 4),
-        Text(p.name, style: const TextStyle(color: _dim, fontSize: 9)),
-      ])));
+  Future<String?> _get(String path) async {
+    try {
+      final r = await http.get(Uri.parse('$_api$path')).timeout(const Duration(seconds: 3));
+      return r.body;
+    } catch (_) { return null; }
   }
 
-  void _open(Planet p) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlanetPage(planet: p)));
+  Future<void> _act(String q, String ok) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    String msg = ok;
+    try {
+      final r = await http.post(Uri.parse('$_api/action?$q')).timeout(const Duration(seconds: 4));
+      final body = r.body.trim();
+      if (r.statusCode >= 400) msg = body.isEmpty ? '失败（${r.statusCode}）' : body;
+    } catch (_) {
+      msg = '未连上模块守护（127.0.0.1:7466）';
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _toast(msg);
   }
-}
 
-class _OrbitPainter extends CustomPainter {
-  _OrbitPainter(this.cx, this.cy, this.rmax);
-  final double cx, cy, rmax;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 0.8
-      ..color = const Color(0x33AFC6E8);
-    for (var i = 1; i < 9; i++) {
-      canvas.drawCircle(Offset(cx, cy), rmax * (i / 9), paint);
+  void _toast(String s) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(s, style: const TextStyle(color: _ink, fontSize: 13)),
+      backgroundColor: const Color(0xE6101726),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 92),
+      duration: const Duration(seconds: 2),
+    ));
+  }
+
+  Future<void> _refresh() async {
+    final s = await _get('/status');
+    if (s != null && s.contains('module_version=')) {
+      final m = _kv(s);
+      setState(() {
+        rate = m['rate'] ?? rate; events = m['events'] ?? events;
+        mod = m['module_version'] ?? mod; lic = m['license'] ?? lic;
+        name = m['module_version_name'] ?? name; dev = m['device'] ?? dev;
+        enabled = (m['enabled'] ?? '1') == '1';
+      });
+    } else {
+      final t = await _get('/touch');
+      if (t != null && mounted) {
+        final m = _kv(t);
+        setState(() { rate = m['current'] ?? rate; keep = (m['keep'] ?? '1') == '1'; });
+      }
     }
   }
-  @override
-  bool shouldRepaint(covariant _OrbitPainter old) => false;
-}
 
-class PlanetPage extends StatelessWidget {
-  const PlanetPage({super.key, required this.planet});
-  final Planet planet;
+  Map<String, String> _kv(String s) {
+    final m = <String, String>{};
+    for (final line in s.split('\n')) {
+      final i = line.indexOf('=');
+      if (i > 0) m[line.substring(0, i).trim()] = line.substring(i + 1).trim();
+    }
+    return m;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final body = ListView(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
-      children: [
-        Row(children: [
-          IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back_ios_new, size: 18, color: _ink),
-          ),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${planet.name} · ${planet.role}',
-                style: const TextStyle(color: _ink, fontSize: 20, fontWeight: FontWeight.w700)),
-            Text('按${planet.name}主题的配置页', style: const TextStyle(color: _dim, fontSize: 11)),
-          ]),
-        ]),
-        const SizedBox(height: 14),
-        ..._content(planet.role),
-      ],
-    );
+    final pages = [
+      _HomePage(state: this),
+      _SamplePage(state: this),
+      _ThreadPage(state: this),
+      _MorePage(state: this),
+    ];
     return Scaffold(
+      extendBody: true,
       backgroundColor: _bg,
-      body: SafeArea(
-        child: LiquidGlassScope(
-          enabled: true,
-          quality: LiquidGlassQuality.standard,
-          child: body,
-        ),
+      body: Stack(children: [
+        Positioned.fill(child: _video == null ? Container(color: _bg)
+          : FittedBox(fit: BoxFit.cover, child: SizedBox(
+              width: _video!.value.size.width, height: _video!.value.size.height,
+              child: VideoPlayer(_video!)))),
+        Positioned.fill(child: Container(color: const Color(0x40030A12))),
+        SafeArea(bottom: false, child: IndexedStack(index: _tab, children: pages)),
+      ]),
+      bottomNavigationBar: _nav(),
+    );
+  }
+
+  Widget _nav() {
+    final items = [('星系', Icons.blur_on), ('采样', Icons.gesture), ('线程', Icons.hub_outlined), ('更多', Icons.menu)];
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 14 + MediaQuery.of(context).padding.bottom),
+      child: clipGlass(
+        borderRadius: BorderRadius.circular(24), height: 62,
+        child: Row(children: List.generate(items.length, (i) {
+          final on = _tab == i;
+          return Expanded(child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () { setState(() => _tab = i); if (i == 0) _refresh(); },
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(items[i].$2, size: 20, color: on ? _ink : _dim),
+              const SizedBox(height: 3),
+              Text(items[i].$1, style: TextStyle(fontSize: 11, color: on ? _ink : _dim)),
+            ]),
+          ));
+        })),
       ),
     );
   }
 
-  List<Widget> _content(String role) {
-    switch (role) {
-      case '星核':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('运行状态'),
-            Row(children: [Expanded(child: tile('速率', '392 Hz')), const SizedBox(width: 10), Expanded(child: tile('事件', '12039'))]),
-            const SizedBox(height: 10),
-            Row(children: [Expanded(child: tile('模块', '50001')), const SizedBox(width: 10), Expanded(child: tile('授权', 'pro'))]),
-          ])),
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('采样修复'), lineRow('启用采样修复', '关闭后守护不再拉起', true), const SizedBox(height: 12), primary('保存并应用'),
-          ])),
-        ];
-      case '陀螺仪':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('实时'), tile('采样率', '-- Hz'), const SizedBox(height: 10), tile('传感器', '原生 ASensor'),
-          ])),
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('采样参数'), tile('上限', '0（不限）'), const SizedBox(height: 10), tile('巡检间隔', '20 秒'),
-          ])),
-        ];
-      case '触控':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('触控'), tile('驱动', 'ColorOS'), const SizedBox(height: 10), tile('当前采样率', '120 Hz'),
-            const SizedBox(height: 10), lineRow('启用触控写入', '仅 ColorOS 写入', false),
-          ])),
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('档位'), tile('日用', '120 Hz'), const SizedBox(height: 10), tile('游戏', '360 Hz'),
-          ])),
-        ];
-      case '线程':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('线程规则'),
-            Container(height: 220, padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: const Color(0x22000000), borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0x22FFFFFF))),
-              child: const SingleChildScrollView(child: Text(
-                "# 默认线程规则\n\n[com.kugou.android.lite]\n* = 0-2\n\n[com.tencent.qqmusic]\n* = 0-2\n\n[com.miui.player]\n* = 0-2",
-                style: TextStyle(color: _dim, fontSize: 11, height: 1.6, fontFamily: 'monospace')))),
-            const SizedBox(height: 12), primary('保存并重载'),
-          ])),
-        ];
-      case '限频':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('日常上限'), tile('CPU 0-5', '3532.8 MHz'), const SizedBox(height: 10), tile('CPU 6-7', '3801.6 MHz'),
-            const SizedBox(height: 10), lineRow('充电时解除限频', '插电放开到硬件最高', true),
-          ])),
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('游戏名单'), tile('王者荣耀', 'com.tencent.tmgp.sgame'), const SizedBox(height: 12), primary('保存'),
-          ])),
-        ];
-      case '能力':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('能力包'), lineRow('线程规则包 · 骁龙8Gen2', '按机型绑定，需专业版', false),
-            const SizedBox(height: 10), lineRow('通用基础参数', '采样上限等通用键', false),
-            const SizedBox(height: 12), primary('打开云端配置'),
-          ])),
-        ];
-      case '设备':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('本机'), tile('设备码', 'XXXX-XXXX-XXXX'), const SizedBox(height: 10), tile('授权状态', '未激活'),
-            const SizedBox(height: 10), tile('模块版本', '5.6.0'),
-          ])),
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('激活'), tile('激活码', 'XXXX-XXXX-XXXX-XXXX'), const SizedBox(height: 12), primary('激活专业版'),
-          ])),
-        ];
-      case '关于':
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('关于'), tile('模块', 'Fake cat repair'), const SizedBox(height: 10), tile('代号', 'Neptune'),
-            const SizedBox(height: 10), tile('版本', 'v5.6.0'),
-          ])),
-        ];
-      default: // 更新
-        return [
-          glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            sectionTitle('更新'), tile('当前版本', '5.6.0'), const SizedBox(height: 10), tile('最新版本', '检查中…'),
-            const SizedBox(height: 12), primary('检查更新'),
-          ])),
-        ];
-    }
+  void toggleEnabled(bool v) { setState(() => enabled = v); _act('name=set&k=ENABLE&v=${v ? 1 : 0}', v ? '已启用采样修复' : '已关闭采样修复'); }
+  void toggleSafe(bool v) { setState(() => safe = v); _act('name=set&k=SAFE_MODE&v=${v ? 1 : 0}', v ? '已进入安全模式' : '已退出安全模式'); }
+  void toggleKeep(bool v) { setState(() => keep = v); _act('name=set&k=TOUCH_KEEP&v=${v ? 1 : 0}', v ? '触控保活已打开' : '触控保活已关闭'); }
+  void saveSample() => _act('name=set&k=RATE_CAP&v=${_cap.text.trim()}', '采样参数已保存');
+  void saveThreads() => _act('name=boostthreads&v=${base64Url.encode(utf8.encode(_threads.text))}', '线程规则已保存');
+  void activate() {
+    final code = _code.text.trim().toUpperCase();
+    if (code.isEmpty) { _toast('先填激活码'); return; }
+    _act('name=license&op=activate&k=$code', '激活请求已发送');
   }
 }
 
-class SamplePage extends StatelessWidget {
-  const SamplePage({super.key});
+class _Page extends StatelessWidget {
+  const _Page({super.key, required this.title, required this.sub, required this.children, this.onBack});
+  final String title, sub; final List<Widget> children; final VoidCallback? onBack;
   @override
-  Widget build(BuildContext context) => _page('采样', '原生 ASensor · 目标 200Hz 以上', [
-    glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle('采样率'), tile('当前速率', '-- Hz'), const SizedBox(height: 10), tile('采样上限', '0（不限）'),
-    ])),
-    glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle('批处理'), lineRow('FIFO 10000', 'HAL 攒批上报', true), const SizedBox(height: 12), primary('保存并应用'),
-    ])),
-  ]);
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(18, 8, 18, 120),
+    children: [
+      if (onBack != null) Padding(padding: const EdgeInsets.only(bottom: 10),
+        child: GestureDetector(onTap: onBack, child: glassCard(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: const Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.arrow_back, size: 16, color: _ink), SizedBox(width: 6),
+            Text('返回', style: TextStyle(color: _ink, fontSize: 13))])))),
+      Text(title, style: const TextStyle(color: _ink, fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+      const SizedBox(height: 4),
+      Text(sub, style: const TextStyle(color: _dim, fontSize: 12.5)),
+      const SizedBox(height: 16),
+      ...children,
+    ],
+  );
 }
 
-class ThreadPage extends StatelessWidget {
-  const ThreadPage({super.key});
-  @override
-  Widget build(BuildContext context) => _page('线程', '按包名绑定核心与亲和性', [
-    glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle('规则全文'),
-      Container(height: 340, padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(color: const Color(0x22000000), borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0x22FFFFFF))),
-        child: const SingleChildScrollView(child: Text(
-          "# 默认线程规则\n\n[com.kugou.android.lite]\n* = 0-2\n\n[com.tencent.qqmusic]\n* = 0-2\n\n[com.miui.player]\n* = 0-2\n\n[com.microsoft.emmx]\n* = 0-2",
-          style: TextStyle(color: _dim, fontSize: 11, height: 1.6, fontFamily: 'monospace')))),
-      const SizedBox(height: 12), primary('保存并重载'),
-    ])),
-  ]);
-}
-
-class MorePage extends StatelessWidget {
-  const MorePage({super.key});
-  @override
-  Widget build(BuildContext context) => _page('更多', '设备、能力包与激活', [
-    glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle('设备'), tile('设备码', 'XXXX-XXXX-XXXX'), const SizedBox(height: 10), tile('授权状态', '未激活'),
-    ])),
-    glass(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      sectionTitle('能力包'), lineRow('线程规则包', '需专业版', false), const SizedBox(height: 10),
-      lineRow('通用基础参数', '采样上限等', false), const SizedBox(height: 12), primary('打开云端配置'),
-    ])),
-  ]);
-}
-
-Widget _page(String title, String sub, List<Widget> children) => ListView(
-  padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-  children: [
-    Text(title, style: const TextStyle(color: _ink, fontSize: 26, fontWeight: FontWeight.w700)),
-    const SizedBox(height: 4),
-    Text(sub, style: const TextStyle(color: _dim, fontSize: 12)),
-    const SizedBox(height: 16),
-    ...children,
-  ],
-);
-
-Widget glass({required Widget child}) => Padding(padding: const EdgeInsets.only(bottom: 10),
+Widget glassCard({required Widget child, EdgeInsets padding = const EdgeInsets.all(16)}) => Padding(
+  padding: const EdgeInsets.only(bottom: 10),
   child: LiquidGlass(
     style: const LiquidGlassStyle(tint: Color(0x26000000), blur: 2.6, refraction: 62, bevel: 22,
       saturation: 1.0, brightness: 1.0, rim: 0.22, rimWidth: 1.2, rimTail: 0.16, rimFocus: 1,
       rimAdded: 0.0, hairline: 0.5),
     borderRadius: BorderRadius.circular(22),
     shadows: const [BoxShadow(color: Color(0x55000000), blurRadius: 20, offset: Offset(0, 8))],
-    child: Padding(padding: const EdgeInsets.all(16), child: child)));
+    child: Padding(padding: padding, child: child)));
+
+Widget clipGlass({required Widget child, required BorderRadius borderRadius, double? height}) => SizedBox(
+  height: height,
+  child: LiquidGlass(
+    style: const LiquidGlassStyle(tint: Color(0x26000000), blur: 2.6, refraction: 62, bevel: 22,
+      saturation: 1.0, brightness: 1.0, rim: 0.22, rimWidth: 1.2, rimTail: 0.16, rimFocus: 1,
+      rimAdded: 0.0, hairline: 0.5),
+    borderRadius: borderRadius,
+    shadows: const [BoxShadow(color: Color(0x66000000), blurRadius: 22, offset: Offset(0, 10))],
+    child: child));
+
+Widget sectionTitle(String t) => Padding(padding: const EdgeInsets.only(bottom: 10),
+  child: Row(children: [
+    Container(width: 6, height: 6, decoration: const BoxDecoration(color: _ink, shape: BoxShape.circle)),
+    const SizedBox(width: 8),
+    Text(t, style: const TextStyle(color: _ink, fontSize: 14, fontWeight: FontWeight.w600)),
+  ]));
 
 Widget tile(String k, String v) => Container(
   padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-  decoration: BoxDecoration(color: const Color(0x1AFFFFFF), borderRadius: BorderRadius.circular(14),
-    border: Border.all(color: const Color(0x1FFFFFFF))),
+  decoration: BoxDecoration(color: _fill, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(k, style: const TextStyle(color: _dim, fontSize: 11)),
     const SizedBox(height: 6),
     Text(v, style: const TextStyle(color: _ink, fontSize: 17, fontWeight: FontWeight.w600)),
   ]));
 
-Widget lineRow(String title, String desc, bool on) => Row(children: [
+Widget rowToggle(String title, String desc, bool v, ValueChanged<bool> on) => Row(children: [
   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(title, style: const TextStyle(color: _ink, fontSize: 14)),
     const SizedBox(height: 3),
     Text(desc, style: const TextStyle(color: _dim, fontSize: 11)),
   ])),
-  Switch(value: on, onChanged: (_) {}),
+  Switch(value: v, onChanged: on),
 ]);
 
-Widget primary(String label) => Container(width: double.infinity, height: 42, alignment: Alignment.center,
-  decoration: BoxDecoration(color: const Color(0x2EFFFFFF), borderRadius: BorderRadius.circular(14),
-    border: Border.all(color: const Color(0x44FFFFFF))),
-  child: Text(label, style: const TextStyle(color: _ink, fontSize: 14, fontWeight: FontWeight.w600)));
+Widget primaryBtn(String label, VoidCallback onTap) => GestureDetector(onTap: onTap,
+  behavior: HitTestBehavior.opaque,
+  child: Container(width: double.infinity, height: 46, alignment: Alignment.center,
+    decoration: BoxDecoration(color: _fill, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+    child: Text(label, style: const TextStyle(color: _ink, fontSize: 14, fontWeight: FontWeight.w600))));
 
-Widget sectionTitle(String t) => Padding(padding: const EdgeInsets.only(bottom: 10),
-  child: Row(children: [
-    Container(width: 6, height: 6, decoration: const BoxDecoration(color: Color(0xFFCFE0F5), shape: BoxShape.circle)),
-    const SizedBox(width: 8),
-    Text(t, style: const TextStyle(color: _ink, fontSize: 14, fontWeight: FontWeight.w600)),
-  ]));
+Widget fieldBox(TextEditingController c, {String? hint, int lines = 1}) => Container(
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+  decoration: BoxDecoration(color: _fill, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+  child: TextField(controller: c, maxLines: lines, style: const TextStyle(color: _ink, fontSize: 15),
+    decoration: InputDecoration(border: InputBorder.none, hintText: hint,
+      hintStyle: const TextStyle(color: _dim, fontSize: 13))));
+
+class _HomePage extends StatelessWidget {
+  const _HomePage({required this.state});
+  final _AppShellState state;
+  @override
+  Widget build(BuildContext context) => _Page(title: '我们的星系', sub: '${state.name} · 点行星进入配置', children: [
+    glassCard(child: SizedBox(height: 430, child: _Solar(state: state))),
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('星核'),
+      Row(children: [Expanded(child: tile('速率', '${state.rate} Hz')), const SizedBox(width: 8), Expanded(child: tile('事件', state.events))]),
+      const SizedBox(height: 8),
+      Row(children: [Expanded(child: tile('模块', state.mod)), const SizedBox(width: 8), Expanded(child: tile('授权', state.lic))]),
+    ])),
+  ]);
+}
+
+class _Solar extends StatelessWidget {
+  const _Solar({required this.state});
+  final _AppShellState state;
+  static const _roles = ['gyro','touch','thread','freq','packs','device','about','update'];
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (ctx, box) {
+    final size = Size(box.maxWidth, box.maxHeight);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (d) {
+        final i = _hit(d.localPosition, size);
+        if (i < 0) return;
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) =>
+          RolePage(state: state, role: _roles[i], planet: _SolarPainter.planets[i])));
+      },
+      child: CustomPaint(size: Size.infinite, painter: const _SolarPainter()),
+    );
+  });
+
+  int _hit(Offset p, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final sunR = size.width * 0.13;
+    var best = -1; var bestD = 44.0;
+    for (int i = 0; i < 8; i++) {
+      final t = i * 0.78 + 0.5;
+      final rx = sunR + (size.width * 0.42 - sunR) * (i + 1) / 8;
+      final q = Offset(c.dx + math.cos(t) * rx, c.dy + math.sin(t) * rx * 0.775);
+      final d = (p - q).distance;
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+}
+
+class _SolarPainter extends CustomPainter {
+  static const planets = ['水星','金星','地球','火星','木星','土星','天王星','海王星'];
+  static const colors = [Color(0xFFB9B4AC),Color(0xFFD9B36C),Color(0xFF3E7BD8),Color(0xFFC2593F),
+    Color(0xFFD6B58C),Color(0xFFE3D6A8),Color(0xFF8FD3DD),Color(0xFF3A63C8)];
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final sunR = size.width * 0.13;
+    final rings = Paint()..style = PaintingStyle.stroke..strokeWidth = 0.8..color = const Color(0x33FFFFFF);
+    for (int i = 1; i <= 8; i++) {
+      final r = sunR + (size.width * 0.42 - sunR) * i / 8;
+      canvas.drawOval(Rect.fromCenter(center: c, width: r * 2, height: r * 1.55), rings);
+    }
+    final sun = Paint()..shader = RadialGradient(colors: const [Color(0xFFFFF3C4),Color(0xFFFFC24A),Color(0xFFE8621C)])
+      .createShader(Rect.fromCircle(center: c, radius: sunR));
+    canvas.drawCircle(c, sunR, sun);
+    for (int i = 0; i < 8; i++) {
+      final t = i * 0.78 + 0.5;
+      final rx = sunR + (size.width * 0.42 - sunR) * (i + 1) / 8;
+      final p = Offset(c.dx + math.cos(t) * rx, c.dy + math.sin(t) * rx * 0.775);
+      final r = 5.0 + i * 1.6;
+      final paint = Paint()..shader = RadialGradient(colors: [colors[i], colors[i].withValues(alpha: 0.55)])
+        .createShader(Rect.fromCircle(center: p, radius: r));
+      canvas.drawCircle(p, r, paint);
+      final tp = TextPainter(text: TextSpan(text: planets[i], style: const TextStyle(color: Color(0xCCF2F5FA), fontSize: 9)),
+        textDirection: TextDirection.ltr)..layout();
+      tp.paint(canvas, p + Offset(-tp.width / 2, r + 3));
+    }
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _SamplePage extends StatelessWidget {
+  const _SamplePage({required this.state});
+  final _AppShellState state;
+  @override
+  Widget build(BuildContext context) => _Page(title: '采样', sub: '原生 ASensor · 目标 200Hz 以上', children: [
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('采样率'),
+      Row(children: [Expanded(child: tile('当前速率', '${state.rate} Hz')), const SizedBox(width: 8), Expanded(child: tile('事件', state.events))]),
+      const SizedBox(height: 12),
+      rowToggle('启用采样修复', '关闭后守护不再拉起采样器', state.enabled, state.toggleEnabled),
+    ])),
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('采样参数'),
+      Text('采样率上限（0 = 不限）', style: const TextStyle(color: _dim, fontSize: 11)),
+      const SizedBox(height: 6), fieldBox(state._cap, hint: '0'),
+      const SizedBox(height: 10),
+      Text('巡检间隔（秒）', style: const TextStyle(color: _dim, fontSize: 11)),
+      const SizedBox(height: 6), fieldBox(state._chk, hint: '20'),
+      const SizedBox(height: 12),
+      primaryBtn('保存并应用', state.saveSample),
+    ])),
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('批处理'),
+      rowToggle('FIFO 10000', 'HAL 攒批上报', state.fifo, (v) { state.setState(() => state.fifo = v); state._toast(v ? '已启用批处理' : '已关闭批处理'); }),
+      rowToggle('安全模式', '卡死时只采样，不写触控/温控', state.safe, state.toggleSafe),
+    ])),
+  ]);
+}
+
+class _ThreadPage extends StatelessWidget {
+  const _ThreadPage({required this.state});
+  final _AppShellState state;
+  @override
+  Widget build(BuildContext context) => _Page(title: '线程', sub: '按包名绑定 CPU 亲和性', children: [
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('线程规则'),
+      fieldBox(state._threads, hint: 'threads.conf 内容', lines: 12),
+      const SizedBox(height: 10),
+      primaryBtn('保存并重载', state.saveThreads),
+    ])),
+  ]);
+}
+
+class _MorePage extends StatelessWidget {
+  const _MorePage({required this.state});
+  final _AppShellState state;
+  @override
+  Widget build(BuildContext context) => _Page(title: '更多', sub: '设备、能力包与激活', children: [
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('设备'),
+      Row(children: [Expanded(child: tile('设备码', state.dev)), const SizedBox(width: 8), Expanded(child: tile('授权状态', state.lic == 'pro' ? '专业版' : '未激活'))]),
+    ])),
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('激活'),
+      fieldBox(state._code, hint: 'XXXX-XXXX-XXXX-XXXX'),
+      const SizedBox(height: 10),
+      primaryBtn('激活专业版', state.activate),
+    ])),
+    glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      sectionTitle('能力包'),
+      rowToggle('线程规则包', '需专业版', state.packThread, (v) { state.setState(() => state.packThread = v); state._toast(v ? '线程规则包已启用' : '已关闭'); }),
+      rowToggle('通用基础参数', '采样上限等', state.packBase, (v) { state.setState(() => state.packBase = v); state._toast(v ? '基础参数包已启用' : '已关闭'); }),
+      const SizedBox(height: 8),
+      primaryBtn('检查更新', () => state._toast('当前已是最新版本（${state.mod}）')),
+    ])),
+  ]);
+}
+
+
+class RolePage extends StatefulWidget {
+  const RolePage({super.key, required this.state, required this.role, required this.planet});
+  final _AppShellState state; final String role; final String planet;
+  @override
+  State<RolePage> createState() => _RolePageState();
+}
+
+class _RolePageState extends State<RolePage> {
+  static const _titles = {
+    'core': '星核', 'gyro': '陀螺仪', 'touch': '触控', 'thread': '线程',
+    'freq': '限频', 'packs': '能力', 'device': '设备', 'about': '关于', 'update': '更新',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final st = widget.state;
+    return Scaffold(
+      backgroundColor: const Color(0xFF05070D),
+      body: SafeArea(child: _Page(
+        title: '${widget.planet} · ${_titles[widget.role] ?? ''}',
+        sub: '按${widget.planet}主题的配置页',
+        onBack: () => Navigator.of(context).pop(),
+        children: _content(st),
+      )),
+    );
+  }
+
+  List<Widget> _content(_AppShellState st) {
+    switch (widget.role) {
+      case 'core':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('实时'),
+          Row(children: [Expanded(child: tile('速率', '${st.rate} Hz')), const SizedBox(width: 8), Expanded(child: tile('事件', st.events))]),
+          const SizedBox(height: 10),
+          rowToggle('启用采样修复', '关闭后守护不再拉起采样器', st.enabled, st.toggleEnabled),
+        ]))];
+      case 'gyro':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('采样参数'),
+          Text('采样率上限（0 = 不限）', style: const TextStyle(color: _dim, fontSize: 11)),
+          const SizedBox(height: 6), fieldBox(st._cap, hint: '0'),
+          const SizedBox(height: 10),
+          Text('巡检间隔（秒）', style: const TextStyle(color: _dim, fontSize: 11)),
+          const SizedBox(height: 6), fieldBox(st._chk, hint: '20'),
+          const SizedBox(height: 12), primaryBtn('保存并应用', st.saveSample),
+        ]))];
+      case 'touch':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('触控写入'),
+          rowToggle('启用触控写入', '开启后才会写报点率/游戏档', st.keep, st.toggleKeep),
+          const SizedBox(height: 6),
+          primaryBtn('恢复默认触摸', () => st._act('name=touch&op=off', '已恢复默认')),
+        ]))];
+      case 'thread':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('线程规则'),
+          fieldBox(st._threads, hint: 'threads.conf 内容', lines: 12),
+          const SizedBox(height: 10), primaryBtn('保存并重载', st.saveThreads),
+        ]))];
+      case 'freq':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('动态限频'),
+          rowToggle('总开关', '关闭还原原生频率', st.enabled, (v) => st._act('name=boost&op=${v ? 'on' : 'off'}', v ? '限频已开启' : '限频已关闭')),
+          const SizedBox(height: 6),
+          primaryBtn('立即应用一次', () => st._act('name=boost&op=on', '已应用日常档')),
+        ]))];
+      case 'packs':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('能力包'),
+          rowToggle('线程规则包', '需专业版', st.packThread, (v) { st.setState(() => st.packThread = v); st._toast(v ? '已启用' : '已关闭'); }),
+          rowToggle('通用基础参数', '采样上限等', st.packBase, (v) { st.setState(() => st.packBase = v); st._toast(v ? '已启用' : '已关闭'); }),
+        ]))];
+      case 'device':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('本机'),
+          tile('设备码', st.dev), const SizedBox(height: 8), tile('授权', st.lic),
+          const SizedBox(height: 10),
+          primaryBtn('复制设备码', () { Clipboard.setData(ClipboardData(text: st.dev)); st._toast('已复制设备码'); }),
+        ]))];
+      case 'about':
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('关于'),
+          tile('模块版本', st.mod), const SizedBox(height: 8), tile('代号', st.name),
+        ]))];
+      default:
+        return [glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          sectionTitle('更新'),
+          tile('当前版本', st.mod),
+          const SizedBox(height: 10),
+          primaryBtn('检查更新', () => st._toast('当前已是最新版本（${st.mod}）')),
+        ]))];
+    }
+  }
+}
