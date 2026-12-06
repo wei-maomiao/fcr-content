@@ -183,29 +183,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         Positioned.fill(child: Container(color: const Color(0x40030A12))),
         SafeArea(bottom: false, child: IndexedStack(index: _tab, children: pages)),
       ]),
-      bottomNavigationBar: _nav(),
-    );
-  }
-
-  Widget _nav() {
-    final items = [('星系', Icons.blur_on), ('采样', Icons.gesture), ('线程', Icons.hub_outlined), ('更多', Icons.menu)];
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 14 + MediaQuery.of(context).padding.bottom),
-      child: clipGlass(
-        borderRadius: BorderRadius.circular(24), height: 62,
-        child: Row(children: List.generate(items.length, (i) {
-          final on = _tab == i;
-          return Expanded(child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () { setState(() => _tab = i); if (i == 0) _refresh(); },
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(items[i].$2, size: 20, color: on ? _ink : _dim),
-              const SizedBox(height: 3),
-              Text(items[i].$1, style: TextStyle(fontSize: 11, color: on ? _ink : _dim)),
-            ]),
-          ));
-        })),
-      ),
     );
   }
 
@@ -226,7 +203,7 @@ class _Page extends StatelessWidget {
   final String title, sub; final List<Widget> children; final VoidCallback? onBack;
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(18, 8, 18, 120),
+    padding: const EdgeInsets.fromLTRB(18, 8, 18, 40),
     children: [
       if (onBack != null) Padding(padding: const EdgeInsets.only(bottom: 10),
         child: GestureDetector(onTap: onBack, child: glassCard(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -243,13 +220,13 @@ class _Page extends StatelessWidget {
 }
 
 Widget glassCard({required Widget child, EdgeInsets padding = const EdgeInsets.all(16)}) => Padding(
-  padding: const EdgeInsets.only(bottom: 10),
+  padding: const EdgeInsets.only(bottom: 8),
   child: LiquidGlass(
     style: const LiquidGlassStyle(tint: Color(0x26000000), blur: 2.6, refraction: 62, bevel: 22,
       saturation: 1.0, brightness: 1.0, rim: 0.22, rimWidth: 1.2, rimTail: 0.16, rimFocus: 1,
       rimAdded: 0.0, hairline: 0.5),
-    borderRadius: BorderRadius.circular(22),
-    shadows: const [BoxShadow(color: Color(0x55000000), blurRadius: 20, offset: Offset(0, 8))],
+    borderRadius: BorderRadius.circular(16),
+    shadows: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 4))],
     child: Padding(padding: padding, child: child)));
 
 Widget clipGlass({required Widget child, required BorderRadius borderRadius, double? height}) => SizedBox(
@@ -472,7 +449,10 @@ class _MorePage extends StatelessWidget {
   const _MorePage({required this.state});
   final _AppShellState state;
   @override
-  Widget build(BuildContext context) => _Page(title: '更多', sub: '设备、能力包与激活', children: [
+  Widget build(BuildContext context) => _Page(
+    title: '更多', sub: '设备、能力包与激活',
+    onBack: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const AppShell())),
+    children: [
     glassCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       sectionTitle('设备'),
       Row(children: [Expanded(child: tile('设备码', state.dev)), const SizedBox(width: 8), Expanded(child: tile('授权状态', state.lic == 'pro' ? '专业版' : '未激活'))]),
