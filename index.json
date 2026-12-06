@@ -83,6 +83,18 @@
       "sha256": "8bd1dd4a03786a0dd74803b7fb03aef77afae794e8ccdd74d3c716b383bc74ce",
       "size": 4212,
       "min_module": 50500
+    },
+    {
+      "id": "ims",
+      "name": "IMS 调度屏蔽",
+      "desc": "ColorOS 系官方调度文件；装进模块后开机生效，仅 ColorOS 适用",
+      "pro": false,
+      "feature": "ims",
+      "version": "1.0.0",
+      "pack": "packs/ims.zip",
+      "sha256": "c8a9bfbd65f3c5896ade899e1eeca65148d6f9ed9eb3eadba6d70d16acb3f815",
+      "size": 1117967,
+      "min_module": 506056
     }
   ]
 }
