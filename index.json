@@ -78,10 +78,10 @@
       "desc": "默认 threads.conf 规则包",
       "pro": true,
       "feature": "thread",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "pack": "packs/thread.zip",
-      "sha256": "cd95f49ee93a28d37cc1a2a20bc1bd9eafc9a2320763d84aab16e0b4ddc60fe7",
-      "size": 26824,
+      "sha256": "206c07d0d242ad46435a60802a43aa4b6f56923bd82acf1a92069c1630615264",
+      "size": 26685,
       "min_module": 50500
     },
     {
