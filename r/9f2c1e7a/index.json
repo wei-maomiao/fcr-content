@@ -5,52 +5,52 @@
   {
    "id": "universal-base",
    "version": "1.0.0",
-   "pack": "r/9f2c1e7a/packs/universal-base.zip"
+   "pack": "packs/universal-base.zip"
   },
   {
    "id": "core",
    "version": "1.0.0",
-   "pack": "r/9f2c1e7a/packs/core.zip"
+   "pack": "packs/core.zip"
   },
   {
    "id": "gyro",
    "version": "1.0.1",
-   "pack": "r/9f2c1e7a/packs/gyro.zip"
+   "pack": "packs/gyro.zip"
   },
   {
    "id": "touch",
    "version": "1.0.1",
-   "pack": "r/9f2c1e7a/packs/touch.zip"
+   "pack": "packs/touch.zip"
   },
   {
    "id": "thermal",
    "version": "1.0.0",
-   "pack": "r/9f2c1e7a/packs/thermal.zip"
+   "pack": "packs/thermal.zip"
   },
   {
    "id": "freq",
    "version": "1.0.0",
-   "pack": "r/9f2c1e7a/packs/freq.zip"
+   "pack": "packs/freq.zip"
   },
   {
    "id": "thread",
    "version": "1.0.5",
-   "pack": "r/9f2c1e7a/packs/thread.zip"
+   "pack": "packs/thread.zip"
   },
   {
    "id": "ims",
    "version": "1.0.0",
-   "pack": "r/9f2c1e7a/packs/ims.zip"
+   "pack": "packs/ims.zip"
   },
   {
    "id": "skill_sched",
    "version": "1.0.1",
-   "pack": "r/9f2c1e7a/packs/skill_sched.zip"
+   "pack": "packs/skill_sched.zip"
   },
   {
    "id": "skill_thermal",
    "version": "1.0.1",
-   "pack": "r/9f2c1e7a/packs/skill_thermal.zip"
+   "pack": "packs/skill_thermal.zip"
   }
  ],
  "app": {
