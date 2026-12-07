@@ -143,10 +143,10 @@
  ],
  "modules": {
   "fcr_neptune": {
-   "version": "1.0.1",
-   "code": 710001,
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.0.1.zip",
-   "file": "r/9f2c1e7a/modules/fcr-neptune-1.0.1.zip"
+   "version": "1.0.2",
+   "code": 710002,
+   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.0.2.zip",
+   "file": "r/9f2c1e7a/modules/fcr-neptune-1.0.2.zip"
   }
  }
 }
