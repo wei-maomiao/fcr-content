@@ -122,10 +122,9 @@
   }
  ],
  "app": {
-  "code": 300,
-  "version": "1.0.0",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/app/fcr-app-1.0.0.apk",
-  "note": "正式版：混淆 + 签名校验 + 反调试；模块 garble 混淆"
+  "code": 301,
+  "version": "1.0.1",
+  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/app/fcr-app-1.0.1.apk"
  },
  "packs": [
   {
