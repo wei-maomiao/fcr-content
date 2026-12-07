@@ -122,11 +122,11 @@
     }
   ],
   "app": {
-    "code": 243,
-    "version": "5.4.7",
+    "code": 245,
+    "version": "5.4.9",
     "size": 1128214,
-    "sha256": "f788d345e71785a405aeacfc5bc1f55e304c5246df19baf4b5abc179540d4789",
-    "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/app/fcr-app-5.4.7.apk"
+    "sha256": "1cbdb540ca7078b487b9ddc4e500a952e9fd416e9ad5b18dde1f88c7b5532159",
+    "url": "https://pan.quark.cn/s/f31db9ec0e31"
   },
   "packs": [
     {
