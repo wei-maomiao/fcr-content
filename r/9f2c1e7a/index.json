@@ -65,7 +65,7 @@
    "version": "1.0.0",
    "size": 232,
    "sha256": "84514450d3ffdb1cde3c629b18f966faaa761a839f209eba616e3eaf789c3271",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/core.zip",
+   "url": "packs/core.zip",
    "min_module": 50500
   },
   {
@@ -74,7 +74,7 @@
    "version": "1.0.1",
    "size": 288,
    "sha256": "c7ae0b05cba460ef9ba68d6b80eacf8c0d6b226c15b848ca08b1fd6c029331d7",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/gyro.zip",
+   "url": "packs/gyro.zip",
    "min_module": 50500
   },
   {
@@ -83,7 +83,7 @@
    "version": "1.0.1",
    "size": 532,
    "sha256": "fff83b59896f3ddd1e27d68adbd9dd14e218b333367291eae8cff700ecde38b4",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/touch.zip",
+   "url": "packs/touch.zip",
    "min_module": 50500
   },
   {
@@ -92,7 +92,7 @@
    "version": "1.0.0",
    "size": 204,
    "sha256": "83f0569810316f082a8ceb00ef7e9f487c442acccf24b723f7f9c2dd974c3eb6",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/thermal.zip",
+   "url": "packs/thermal.zip",
    "min_module": 50500
   },
   {
@@ -101,7 +101,7 @@
    "version": "1.0.0",
    "size": 203,
    "sha256": "eedbe72bc68e178f072663dadb33efa9e4397719b26e02d044218d8323b3b206",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/freq.zip",
+   "url": "packs/freq.zip",
    "min_module": 50500
   },
   {
@@ -110,7 +110,7 @@
    "version": "1.0.5",
    "size": 26685,
    "sha256": "206c07d0d242ad46435a60802a43aa4b6f56923bd82acf1a92069c1630615264",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/thread.zip",
+   "url": "packs/thread.zip",
    "min_module": 50500
   },
   {
@@ -119,7 +119,7 @@
    "version": "1.0.0",
    "size": 1117967,
    "sha256": "c8a9bfbd65f3c5896ade899e1eeca65148d6f9ed9eb3eadba6d70d16acb3f815",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/ims.zip",
+   "url": "packs/ims.zip",
    "min_module": 506056
   },
   {
@@ -128,7 +128,7 @@
    "version": "1.0.1",
    "size": 1296528,
    "sha256": "119cb8dc5036a31a0c9d6f79e90f55f71e141ef738e5c2a0aa68483413884ba1",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/skill_sched.zip",
+   "url": "packs/skill_sched.zip",
    "min_module": 600050
   },
   {
@@ -137,7 +137,7 @@
    "version": "1.0.1",
    "size": 10674,
    "sha256": "fc7081de0afef773a9fc07fcbe970c9cca630456e1c55c40881d3f259e335b55",
-   "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/packs/skill_thermal.zip",
+   "url": "packs/skill_thermal.zip",
    "min_module": 600050
   }
  ],
