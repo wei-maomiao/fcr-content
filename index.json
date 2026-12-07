@@ -102,10 +102,10 @@
       "desc": "按帧时间调 CPU 频率（相对保底 / flat 锁频）",
       "pro": true,
       "feature": "skill",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "pack": "packs/skill_sched.zip",
-      "sha256": "",
-      "size": 0,
+      "sha256": "119cb8dc5036a31a0c9d6f79e90f55f71e141ef738e5c2a0aa68483413884ba1",
+      "size": 1296528,
       "min_module": 600050
     },
     {
@@ -114,10 +114,10 @@
       "desc": "解官方温控 + 分层温度伪造（游戏前台生效）",
       "pro": true,
       "feature": "skill",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "pack": "packs/skill_thermal.zip",
-      "sha256": "",
-      "size": 0,
+      "sha256": "fc7081de0afef773a9fc07fcbe970c9cca630456e1c55c40881d3f259e335b55",
+      "size": 10674,
       "min_module": 600050
     }
   ],
