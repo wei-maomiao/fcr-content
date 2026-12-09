@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 544,
-  "version": "1.3.33",
-  "size": 4668618,
-  "sha256": "92f8092a80f45958b4c3147839c727d6637f4da75d7a564def901b8b670a469c",
-  "url": "app/fcr-app-1.3.33.apk",
-  "note": "内置模块 1.1.143：/api/exec 的只读命令改进程内执行（不再每条 fork），status 预期 50ms 级；配置页主线程零阻塞。"
+  "code": 546,
+  "version": "1.3.35",
+  "size": 4657642,
+  "sha256": "deae35a93fcb365911be1c0ded62b55c977d77acc484e71073a10ee1897457ec",
+  "url": "app/fcr-app-1.3.35.apk",
+  "note": "内置模块 1.1.144（snapshot 每段 3s 上限、进程内执行串行化）；关于页设备码取不到时后台重试并重画；/status 读超时 2.5s。"
  },
  "packs": [
   {
@@ -146,12 +146,12 @@
   }
  ],
  "modules": {
-  "version": "1.1.143",
-  "code": 710243,
-  "size": 7817283,
-  "sha256": "65c0b823839eccafa1a0bd739044f7190ce6adc17f2ccec1a4f53c337e253170",
-  "url": "modules/fcr-neptune-1.1.143.zip",
-  "note": "status 进程内 68ms（旧守护 fork 路径 3~5s）；getprop/integrity/appCode 落盘缓存；清单只读本地不联网"
+  "version": "1.1.144",
+  "code": 710244,
+  "size": 7805760,
+  "sha256": "0049fc38031e80e8e7405b6272dbde751d294752504eb1b856eece2d4112c8d5",
+  "url": "modules/fcr-neptune-1.1.144.zip",
+  "note": "touch/boost/ims/thermal 回 fork（进程内会卡死）；snapshot 三段限时；status 13ms"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
