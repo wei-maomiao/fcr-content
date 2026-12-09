@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T16:43:12+08:00",
+ "updated": "2026-12-09T18:20:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 501,
-  "version": "1.2.0",
-  "size": 4643740,
-  "sha256": "4c05288d07abc9257843bfd627dfb7cc34c66c8244b08df8e357a3dc107d094d",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/app/fcr-app-v1.2.0.apk",
-  "note": "1.2.0 正式版：启动遮罩最多 1.8 秒、首帧 178ms 交出、后台 AOT；技能树分免费/专业两段并按云端清单显示；触控页改顶部胶囊；图标换「F + 海王星」；修复死路径（线程规则写入、崩溃日志、数据目录兜底）。"
+  "code": 511,
+  "version": "1.3.0",
+  "size": 4647836,
+  "sha256": "3f1c132b2529e0133d3a0a0a81f1f0791946ff1f09ff7ec8ec0ecdf620b1b846",
+  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/app/fcr-app-v1.3.0.apk",
+  "note": "1.3.0 正式版：内置模块 1.1.126（镜像表剔除 jsdelivr、原链优先；packs/skill 超时 180s）；App 清单竞速也改成 raw→gh-proxy→ghfast，检查更新超时 6s/9s 并可用守护 upd_* 兜底；技能树免费/专业两段、连接云端动效；图标「F + 海王星」。"
  },
  "packs": [
   {
