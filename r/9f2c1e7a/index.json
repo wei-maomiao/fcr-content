@@ -1,56 +1,55 @@
 {
  "version": 1,
- "updated": "2026-12-08T19:30:50+08:00",
+ "updated": "2026-12-09T15:37:43+08:00",
  "items": [
-  {
-   "id": "universal-base",
-   "version": "1.0.0",
-   "pack": "packs/universal-base.zip"
-  },
   {
    "id": "core",
    "version": "1.0.0",
-   "pack": "packs/core.zip"
+   "pack": "packs/core.zip",
+   "pro": false,
+   "name": "核心文件"
   },
   {
    "id": "gyro",
    "version": "1.0.1",
-   "pack": "packs/gyro.zip"
+   "pack": "packs/gyro.zip",
+   "pro": false,
+   "name": "陀螺仪采样"
   },
   {
    "id": "touch",
    "version": "1.0.1",
-   "pack": "packs/touch.zip"
-  },
-  {
-   "id": "thermal",
-   "version": "1.0.0",
-   "pack": "packs/thermal.zip"
+   "pack": "packs/touch.zip",
+   "pro": true,
+   "name": "触控档案"
   },
   {
    "id": "freq",
    "version": "1.0.0",
-   "pack": "packs/freq.zip"
+   "pack": "packs/freq.zip",
+   "pro": true,
+   "name": "限频表"
   },
   {
    "id": "thread",
    "version": "1.0.5",
-   "pack": "packs/thread.zip"
+   "pack": "packs/thread.zip",
+   "pro": true,
+   "name": "线程规则"
   },
   {
    "id": "ims",
    "version": "1.0.0",
-   "pack": "packs/ims.zip"
-  },
-  {
-   "id": "skill_sched",
-   "version": "1.0.1",
-   "pack": "packs/skill_sched.zip"
+   "pack": "packs/ims.zip",
+   "pro": true,
+   "name": "IMS 调度屏蔽"
   },
   {
    "id": "skill_thermal",
    "version": "1.0.1",
-   "pack": "packs/skill_thermal.zip"
+   "pack": "packs/skill_thermal.zip",
+   "pro": true,
+   "name": "解帧温控"
   },
   {
    "id": "ppr",
@@ -59,7 +58,8 @@
    "version": "1.1.82",
    "size": 1301068,
    "sha256": "3de82c1c87dbe8c8a160ee2dd5bcea4b2ce33275b94d067687aaf25652cbea4b",
-   "pack": "packs/ppr.zip"
+   "pack": "packs/ppr.zip",
+   "pro": true
   }
  ],
  "app": {
