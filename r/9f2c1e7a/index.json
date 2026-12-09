@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T23:16:00+08:00",
+ "updated": "2026-12-09T23:26:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 537,
-  "version": "1.3.26",
-  "size": 4647130,
-  "sha256": "9638a6791b227a401af867efce02ee729a6580518ee74a7fb4e71e8d68e7bbfd",
-  "url": "app/fcr-app-1.3.26.apk",
-  "note": "修「签名不匹配」假失败：清单与 .sig 现在带同一时间戳破缓存、失败再用新时间戳重试一次（反代按文件各缓存各的，才会出现内容新签名旧）；steps 增加第三条通道写进 fcr-crash.txt"
+  "code": 538,
+  "version": "1.3.27",
+  "size": 4647438,
+  "sha256": "e2d0ad81084f99a2f0ce57b999aaad10bc8314781cbadf84acded3e260515a7c",
+  "url": "app/fcr-app-1.3.27.apk",
+  "note": "修「图标 splash 卡住」：日志落盘（Shell/su）不再在主线程执行——主线程只入队，由 fcr-log 线程写；deployLog 同样改成主线程异步。su 单次 5–9 秒的机器上，这一步就是首帧前卡死的根源"
  },
  "packs": [
   {
