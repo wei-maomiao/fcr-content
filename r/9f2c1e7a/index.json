@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T23:36:00+08:00",
+ "updated": "2026-12-09T23:52:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 539,
-  "version": "1.3.28",
-  "size": 4647778,
-  "sha256": "0e6343fd32fee7538ed0c4bfbfce346e67a0af35f463a107b391672f3f42482f",
-  "url": "app/fcr-app-1.3.28.apk",
-  "note": "守护离线时配置页不再闪退：状态为空直接给「守护离线」卡片+重试（下游不再拿空快照解析）；reflow 全程 try/catch；崩溃记录改同步写私有目录 crash-sync.txt（上一版异步队列在进程被杀前没落盘）"
+  "code": 540,
+  "version": "1.3.29",
+  "size": 4661078,
+  "sha256": "29759db6d86a0fed01e4ffaf870ed886602072ec8d0139665677478f7c684d00",
+  "url": "app/fcr-app-1.3.29.apk",
+  "note": "守护 1.1.141：getprop 结果进程内缓存（每次 fork /system/bin/getprop 在这台机器上要 1.5s，status/设备码全被它拖慢）；/api/snapshot 六段并行 + 5s 总超时（原来串行能到十几秒，App 4s 就超时）。App 侧同步内置新模块。"
  },
  "packs": [
   {
@@ -146,11 +146,12 @@
   }
  ],
  "modules": {
-  "code": 710240,
-  "version": "1.1.140",
-  "size": 7809503,
-  "sha256": "2981a2407e2620281fc722fd96cf0f97d48ebf8d2ee49d3e97c2de5532899363",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.140.zip"
+  "version": "1.1.141",
+  "code": 710241,
+  "size": 7811133,
+  "sha256": "a1b4e95885189fb2792304fbf9f3de7bd08fe14f394470cccf3616da2ed08387",
+  "url": "modules/fcr-neptune-1.1.141.zip",
+  "note": "getprop 缓存 + snapshot 并行，修「设备码读取中很久 / 进配置页卡顿」"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
