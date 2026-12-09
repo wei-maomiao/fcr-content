@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T23:52:00+08:00",
+ "updated": "2026-12-10T00:15:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 542,
-  "version": "1.3.31",
-  "size": 4662030,
-  "sha256": "ee98fccfd35ca980046d2a82bbed36d63ff32f471830c516f302f9ca418e9d99",
-  "url": "app/fcr-app-1.3.31.apk",
-  "note": "修「点关于页等很久然后闪退」：配置页 buildBody 原来用 Shell.section()（会阻塞等后台抓快照），守护慢时主线程被摁住 → ANR 被杀。改成 sectionFast() 只读缓存 + 占位卡 + 后台抓完 reflow。另含 1.3.30 的主线程阻塞探测与 module.prop 校验。"
+  "code": 543,
+  "version": "1.3.32",
+  "size": 4667310,
+  "sha256": "662ffd4c75579d702a7b9950f201d37f89bc4bfc0339bfc60ab896ab7d8505ca",
+  "url": "app/fcr-app-1.3.32.apk",
+  "note": "配合模块 1.1.142：status 从 3265ms 降到 53ms（不再在 status 里联网拉清单、不再同步跑 dumpsys、getprop/integrity/appCode 全部落盘缓存）；配置页主线程不再阻塞。"
  },
  "packs": [
   {
@@ -146,12 +146,12 @@
   }
  ],
  "modules": {
-  "version": "1.1.141",
-  "code": 710241,
-  "size": 7811133,
-  "sha256": "a1b4e95885189fb2792304fbf9f3de7bd08fe14f394470cccf3616da2ed08387",
-  "url": "modules/fcr-neptune-1.1.141.zip",
-  "note": "getprop 缓存 + snapshot 并行，修「设备码读取中很久 / 进配置页卡顿」"
+  "version": "1.1.142",
+  "code": 710242,
+  "size": 7816079,
+  "sha256": "a29bf7b79be05c695cf4ce2caf2f6aba6d3eb695111fe53e1a35b7d19875412b",
+  "url": "modules/fcr-neptune-1.1.142.zip",
+  "note": "status 3256ms→68ms；packs status 4099ms→37ms"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
