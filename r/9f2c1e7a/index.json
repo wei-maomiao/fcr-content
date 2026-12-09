@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T15:37:43+08:00",
+  "updated": "2026-12-09T16:43:12+08:00",
   "items": [
     {
       "id": "core",
@@ -63,10 +63,10 @@
     }
   ],
   "app": {
-    "code": 500,
+    "code": 501,
     "version": "1.2.0",
     "size": 4643740,
-    "sha256": "d5dff1e04dfb197d1108f378c496bef378cb7b9d6106d946014cba3fb48a5844",
+    "sha256": "4c05288d07abc9257843bfd627dfb7cc34c66c8244b08df8e357a3dc107d094d",
     "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/app/fcr-app-v1.2.0.apk",
     "note": "1.2.0 正式版：启动遮罩最多 1.8 秒、首帧 178ms 交出、后台 AOT；技能树分免费/专业两段并按云端清单显示；触控页改顶部胶囊；图标换「F + 海王星」；修复死路径（线程规则写入、崩溃日志、数据目录兜底）。"
   },
