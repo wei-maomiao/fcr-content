@@ -137,8 +137,8 @@
   {
    "id": "ppr",
    "version": "1.1.82",
-   "size": 1300826,
-   "sha256": "7f1e02b00bd2ca6993032035939f628deff37052e8bd21fe0a34bd2031473b31",
+   "size": 1301068,
+   "sha256": "3de82c1c87dbe8c8a160ee2dd5bcea4b2ce33275b94d067687aaf25652cbea4b",
    "kind": "pack",
    "name": "帧调度",
    "url": "packs/ppr.zip",
