@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T18:20:00+08:00",
+ "updated": "2026-12-09T18:36:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 511,
-  "version": "1.3.0",
+  "code": 512,
+  "version": "1.3.1",
   "size": 4647836,
-  "sha256": "3f1c132b2529e0133d3a0a0a81f1f0791946ff1f09ff7ec8ec0ecdf620b1b846",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/app/fcr-app-v1.3.0.apk",
-  "note": "1.3.0 正式版：内置模块 1.1.126（镜像表剔除 jsdelivr、原链优先；packs/skill 超时 180s）；App 清单竞速也改成 raw→gh-proxy→ghfast，检查更新超时 6s/9s 并可用守护 upd_* 兜底；技能树免费/专业两段、连接云端动效；图标「F + 海王星」。"
+  "sha256": "d35e601d3ee8023b7eb3cc00bc98c25cb43a953835bae7b32e1a66ef740b5de0",
+  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/app/fcr-app-v1.3.1.apk",
+  "note": "1.3.1：内置模块 1.1.127——/api/exec 对 packs/skill 的子命令超时 12s→200s（之前 12 秒就被掐成 FAIL reason=timeout，App 显示 0/8）；直连 raw 首试 12s→4s 失败即转镜像竞速；packs.Install 按实际包体回写 meta，修 ppr 永远 need=1、每次重下 1.3MB。1.3.0 起镜像表为 raw→gh-proxy→ghfast（剔除 jsdelivr）。"
  },
  "packs": [
   {
