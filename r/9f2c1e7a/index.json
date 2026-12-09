@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 541,
-  "version": "1.3.30",
-  "size": 4661878,
-  "sha256": "2a1b42d686ecd87dc733a5097f282915e81536061620599f5bb780ebe94a275c",
-  "url": "app/fcr-app-1.3.30.apk",
-  "note": "主线程阻塞探测（ANR/被杀也留痕到 files/mainblock.txt 与 crash 文件）；模块升级强制回写 module.prop 并核对 versionCode（设备上曾出现「bin 换了、prop 还是 710220」的错位）。模块仍是 1.1.141。"
+  "code": 542,
+  "version": "1.3.31",
+  "size": 4662030,
+  "sha256": "ee98fccfd35ca980046d2a82bbed36d63ff32f471830c516f302f9ca418e9d99",
+  "url": "app/fcr-app-1.3.31.apk",
+  "note": "修「点关于页等很久然后闪退」：配置页 buildBody 原来用 Shell.section()（会阻塞等后台抓快照），守护慢时主线程被摁住 → ANR 被杀。改成 sectionFast() 只读缓存 + 占位卡 + 后台抓完 reflow。另含 1.3.30 的主线程阻塞探测与 module.prop 校验。"
  },
  "packs": [
   {
