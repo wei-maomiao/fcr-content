@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T18:36:00+08:00",
+ "updated": "2026-12-09T18:40:00+08:00",
  "items": [
   {
    "id": "core",
@@ -155,20 +155,19 @@
   }
  ],
  "modules": {
-  "code": 710173,
-  "version": "1.1.73",
-  "size": 7650107,
-  "sha256": "2e9599eb592066982f66def5101e43f017900edbf3a140624a5ead0e695e0a9e",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.73.zip"
+  "code": 710227,
+  "version": "1.1.127",
+  "size": 3192421,
+  "sha256": "ef152e1893b5b468540016f01f144865c36133e4d120d28c450874719a93cc2c",
+  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.127.zip"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
  "module": {
-  "code": 710195,
-  "version": "1.1.95",
-  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.95.zip",
-  "size": 4428800,
-  "sha256": "18e89b28e6e26b0e0c939e81022233e442e32d41042ece576fc6bc7b3c278e71",
-  "note": "v1.1.95 起只发一个 APK，模块在 App 内安装"
+  "code": 710227,
+  "version": "1.1.127",
+  "size": 3192421,
+  "sha256": "ef152e1893b5b468540016f01f144865c36133e4d120d28c450874719a93cc2c",
+  "url": "https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.127.zip"
  }
 }
