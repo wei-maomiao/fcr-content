@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T22:36:00+08:00",
+ "updated": "2026-12-09T22:45:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 532,
-  "version": "1.3.21",
-  "size": 4640110,
-  "sha256": "45e8b2042c8cad6ba037e121278ccf352fda96c5db335c358a75ce1690a97b41",
-  "url": "app/fcr-app-1.3.21.apk",
-  "note": "1.3.20 + 内置模块包升到 1.1.140（App 自装模块时也带 /api/manifest）；技能树问守护要验签清单、导出走 MediaStore、导入走系统选择器、R8 开优化、启动不再闪错页"
+  "code": 534,
+  "version": "1.3.23",
+  "size": 4646686,
+  "sha256": "35d4c49183b8b851cd17eb0862751eb55b75ed4d17deae04eb53e3b46f11f964",
+  "url": "app/fcr-app-1.3.23.apk",
+  "note": "回退 R8 优化（1.3.21/1.3.22 打开 optimize 后黑屏闪退）；启动加 steps.txt 留痕（外部目录拿不到时退回私有 目录）；其余同 1.3.21：问守护 /api/manifest、导出 MediaStore、导入系统选择器"
  },
  "packs": [
   {
