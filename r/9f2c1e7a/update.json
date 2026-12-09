@@ -1,6 +1,6 @@
 {
- "version": "v1.1.137",
- "versionCode": 710237,
- "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.137.zip",
- "changelog": "音量键菜单不再用电源键确认（电源键会被系统吃掉、直接熄屏）：改成「音量下移动、音量上确认」"
+ "version": "v1.1.139",
+ "versionCode": 710239,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.139.zip",
+ "changelog": "守护：/api/exec 改白名单（动词级 + 参数消毒 + API_* 敏感键拦截）；UDS 常开、HTTP 默认关；内部测试修正"
 }
