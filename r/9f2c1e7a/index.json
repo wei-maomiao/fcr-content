@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T22:50:00+08:00",
+ "updated": "2026-12-09T23:10:00+08:00",
  "items": [
   {
    "id": "core",
@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 535,
-  "version": "1.3.24",
-  "size": 4646794,
-  "sha256": "53320c0048542ca0881b9a862b8d61fd8b89417cd0ed79742b328e91f1608966",
-  "url": "app/fcr-app-1.3.24.apk",
-  "note": "启动重活（su 三步 + 回环请求）从主线程移到 fcr-init 线程：本机 su 慢时主线程被卡 5–9 秒会被系统当无响应杀掉，这才是黑屏闪退的主因；另加 steps.txt 留痕（early view / init deferred done / main ready）"
+  "code": 536,
+  "version": "1.3.25",
+  "size": 4646938,
+  "sha256": "f641b60a7efd1a6f2d0e7a66e483082563c591a27f373be7b7daeb8e8bb52fbd",
+  "url": "app/fcr-app-1.3.25.apk",
+  "note": "启动页卡住闪退的取证版：steps.txt 会先建目录再写、私有目录与外部目录各留一份；boot-deploy 线程整体 try/catch，异常直接写进 steps.txt 并落到崩溃文件；部署线程每步前留痕（assetCode / installedCode / upgrade / install）"
  },
  "packs": [
   {
