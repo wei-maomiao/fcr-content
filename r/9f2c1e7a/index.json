@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 550,
-  "version": "1.3.39",
-  "size": 4658098,
-  "sha256": "45fa4085329ee3060333a2ef9fb66cf833fe7c71e7b40d8492030e898683fc86",
-  "url": "app/fcr-app-1.3.39.apk",
-  "note": "设备码三级兜底：读 /sdcard/Download/fcr/device.code → root 命令 → prefs 缓存；守护每次解析都会刷新该文件。"
+  "code": 551,
+  "version": "1.3.40",
+  "size": 4658758,
+  "sha256": "60830e5b0575f01bb326958e850bed1483a2f51793df93c608aa7b913ad3771b",
+  "url": "app/fcr-app-1.3.40.apk",
+  "note": "内置守护 1.1.146：导入大包（ppr 1.3MB）时镜像预算 90s，不再 12s 误判失败；设备码三级兜底。"
  },
  "packs": [
   {
@@ -146,12 +146,12 @@
   }
  ],
  "modules": {
-  "version": "1.1.145",
-  "code": 710245,
-  "size": 7806032,
-  "sha256": "77923416ba2076d4cb6fe66ed90e7cec58d109d3e999f71c6ab734fd6caa5d0f",
-  "url": "modules/fcr-neptune-1.1.145.zip",
-  "note": "不再调 dumpsys；设备码锁定 /data/adb/fcr_neptune.id（卸载不清）"
+  "version": "1.1.146",
+  "code": 710246,
+  "size": 7806397,
+  "sha256": "a77f69485d4d845a9bdff9e90bc19b4847cd59b3a3003c12a6e58aef8743a63c",
+  "url": "modules/fcr-neptune-1.1.146.zip",
+  "note": "packs 下载镜像预算 90s；无 dumpsys；设备码锁定"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
