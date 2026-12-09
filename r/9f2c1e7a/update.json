@@ -1,0 +1,6 @@
+{
+ "version": "v1.1.135",
+ "versionCode": 710235,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.135.zip",
+ "changelog": "签名链统一（双公钥+两种签名格式）；/api/file 白名单解析软链；THREAD_CORES 放行 2+6；触控节点与灵犀面板兜底；updateJson 改走国内可用线路"
+}
