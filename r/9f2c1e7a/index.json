@@ -99,15 +99,6 @@
    "min_module": 50500
   },
   {
-   "id": "thermal",
-   "name": "温控档案",
-   "version": "1.0.0",
-   "size": 204,
-   "sha256": "83f0569810316f082a8ceb00ef7e9f487c442acccf24b723f7f9c2dd974c3eb6",
-   "url": "packs/thermal.zip",
-   "min_module": 50500
-  },
-  {
    "id": "freq",
    "name": "限频表",
    "version": "1.0.0",
