@@ -1,6 +1,6 @@
 {
- "version": "v1.1.146",
- "versionCode": 710246,
- "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.146.zip",
+ "version": "v1.1.147",
+ "versionCode": 710247,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.147.zip",
  "changelog": "守护新增 GET /api/manifest；清单验签兼容 raw/base64 与三把公钥；App 导出走 MediaStore、导入走系统文件选择器、R8 开优化、启动不再闪错页"
 }
