@@ -1,6 +1,6 @@
 {
- "version": "v1.1.154",
- "versionCode": 710254,
- "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.154.zip",
- "changelog": "保活同时写 182/183/184（报点率 + 游戏模式 + 高帧开关）"
+ "version": "v1.1.155",
+ "versionCode": 710255,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.155.zip",
+ "changelog": "保活每 5s 留体检行 touch check drv/tool/want/on/keep，便于定位"
 }
