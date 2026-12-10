@@ -1,6 +1,6 @@
 {
- "version": "v1.1.150",
- "versionCode": 710250,
- "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.150.zip",
- "changelog": "保活不再受授权限制；毫秒级轮询（200ms/游戏120ms）"
+ "version": "v1.1.152",
+ "versionCode": 710252,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.152.zip",
+ "changelog": "保活同时写 182/183/184（报点率 + 游戏模式 + 高帧开关）"
 }
