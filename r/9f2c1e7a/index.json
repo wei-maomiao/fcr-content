@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 585,
-  "version": "1.3.73",
-  "size": 4674170,
-  "sha256": "68dc2cbeb56b21267715eac61a656612c1301ce560bb4bf38317474efde29e9c",
-  "url": "app/fcr-app-1.3.73.apk",
-  "note": "模块 1.1.153：保活不再查 touch 规则包（包没装时之前直接被拦掉，表现就是「写了立刻回落」）；同时写 182/183/184。"
+  "code": 586,
+  "version": "1.3.74",
+  "size": 4674462,
+  "sha256": "0348d114ea6041a31a4d1834947e22efdb3c412954379bd088ca2ace8f6e161b",
+  "url": "app/fcr-app-1.3.74.apk",
+  "note": "模块 1.1.154：守护看不到 /odm/bin 时（Magisk 命名空间没有该分区）保活改用 su -c 调 touchHidlTest，写 182/184/183 三处。"
  },
  "packs": [
   {
