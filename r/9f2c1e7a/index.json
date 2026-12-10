@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 558,
-  "version": "1.3.47",
-  "size": 4661462,
-  "sha256": "5a8ddc5c3de1bbd953330d9324c1a1a50eabb29eb83e4054cf5518f498bf2d0a",
-  "url": "app/fcr-app-1.3.47.apk",
-  "note": "触控「探测」同时给出守护与 App 自身 su 两条结果，直接区分是守护上下文没权限还是 App 的 su 也拿不到 touchHidlTest。"
+  "code": 560,
+  "version": "1.3.48",
+  "size": 4661910,
+  "sha256": "bbd15ac18873e4f7228b767c8bf5740de2c1a0feabe656f70b16f76453cd1fcb",
+  "url": "app/fcr-app-1.3.48.apk",
+  "note": "触控页新增「试写」：直接用 App 自己的 su 依次跑 ro/wo 26(7d) 与 182(360) 六条命令并原样贴回输出，用来确认 su -c \"touchHidlTest ...\" 在这台机器上通不通（不经过守护）。"
  },
  "packs": [
   {
