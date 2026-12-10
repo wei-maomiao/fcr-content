@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 577,
-  "version": "1.3.65",
-  "size": 4663350,
-  "sha256": "f90b62493d037272d375561145e0a0e79cbdb17a670959236b37b2bda0c47431",
-  "url": "app/fcr-app-1.3.65.apk",
-  "note": "切布局失败时自动修：报「本机没有 X 这一路」就先 packs install thread 再重试一次（包已导入但载荷没落地的情况），不用手动再导入。"
+  "code": 578,
+  "version": "1.3.66",
+  "size": 4676926,
+  "sha256": "c3bb9e1c326894f6ce29a1acebb9c9779e1fd0abdcd27191087850a7260fbedd",
+  "url": "app/fcr-app-1.3.66.apk",
+  "note": "模块 1.1.149：守护保活从「10–30s 读一次」改成毫秒级轮询（TOUCH_KEEP_MS 默认 200ms、游戏 120ms），被系统改回 125 立刻写回；其余同 1.3.65（切布局失败自动重装线程包）。"
  },
  "packs": [
   {
