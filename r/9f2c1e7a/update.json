@@ -1,6 +1,6 @@
 {
- "version": "v1.1.149",
- "versionCode": 710249,
- "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.149.zip",
- "changelog": "守护保活改毫秒级：TOUCH_KEEP_MS 默认 200ms、游戏 120ms，被系统复位后立即写回；切布局失败自动重装线程包"
+ "version": "v1.1.150",
+ "versionCode": 710250,
+ "zipUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/wei-maomiao/fcr-content/main/r/9f2c1e7a/modules/fcr-neptune-1.1.150.zip",
+ "changelog": "保活不再受授权限制；毫秒级轮询（200ms/游戏120ms）"
 }
