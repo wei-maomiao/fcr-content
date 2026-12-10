@@ -63,12 +63,12 @@
   }
  ],
  "app": {
-  "code": 556,
-  "version": "1.3.45",
-  "size": 4661078,
-  "sha256": "48edab9e3c6c0435eda82b6680bf3ab9dd8c2b1f62feb0b554fc1fcf79b1065c",
-  "url": "app/fcr-app-1.3.45.apk",
-  "note": "触控页加「HAL 工具」路径输入 + 探测按钮；守护可按 PATH / TOUCH_TOOL 配置 / 8 个候选路径找 touchHidlTest。内置模块 1.1.147。"
+  "code": 557,
+  "version": "1.3.46",
+  "size": 4661314,
+  "sha256": "29ef93b034a1dcc7ad06f45f44ecd18d38f0cb5a2501a19edddc24c753192d79",
+  "url": "app/fcr-app-1.3.46.apk",
+  "note": "触控写入统一走 runHidl：先绝对路径，失败再 su -c \"touchHidlTest ...\"；触控页可手填 HAL 路径并探测。内置模块 1.1.148。"
  },
  "packs": [
   {
@@ -146,12 +146,12 @@
   }
  ],
  "modules": {
-  "version": "1.1.147",
-  "code": 710247,
-  "size": 7806578,
-  "sha256": "61a1a252fe35901c5ba6bcc5252f19b61df9a104567e8d20e4752beffb326529",
-  "url": "modules/fcr-neptune-1.1.147.zip",
-  "note": "touchHidlTest 查找扩展（PATH/配置/更多路径）；节点兜底表恢复"
+  "version": "1.1.148",
+  "code": 710248,
+  "size": 7806979,
+  "sha256": "b9b99a26651f80c78faaa4ebcd57c6d6fb6601edb37a9518f0effa8ea825e288",
+  "url": "modules/fcr-neptune-1.1.148.zip",
+  "note": "touchHidlTest 走 su -c 兜底"
  },
  "notice": "1.1.73 正式版：木星·能力页新增「帧调度」卡（安装/导入 + 配置），配置内可选省电/日用/性能/激进四档；修复进技能树卡在版本选择、激活后不刷新等问题。",
  "note": "",
